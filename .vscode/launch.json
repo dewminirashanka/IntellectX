@@ -1,0 +1,33 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Java (Spring Boot Backend)",
+            "request": "launch",
+            "mainClass": "com.example.viva.VivaApplication",
+            "projectName": "viva"
+        },
+        {
+            "type": "node",
+            "name": "Node.js (Angular Frontend)",
+            "request": "launch",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "start"
+            ],
+            "cwd": "${workspaceFolder}/angular/viva",
+            "console": "integratedTerminal"
+        }
+    ],
+    "compounds": [
+        {
+            "name": "Run Both (Java + Angular)",
+            "configurations": [
+                "Java (Spring Boot Backend)",
+                "Node.js (Angular Frontend)"
+            ]
+        }
+    ]
+}
