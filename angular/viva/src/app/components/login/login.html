@@ -1,0 +1,116 @@
+<div class="auth-wrapper">
+  <!-- Background Video -->
+  <video autoplay loop muted playsinline class="bg-video">
+    <source src="/mistaya_sib_pindown.io_1781949067.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+
+  <!-- Centered Auth Container -->
+  <div class="auth-container">
+    
+    <!-- Animated Project Branding -->
+    <div class="brand-header">
+      <div class="brand-logo"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></div>
+      <h1 class="brand-title">
+        <span style="--i:1">I</span>
+        <span style="--i:2">n</span>
+        <span style="--i:3">t</span>
+        <span style="--i:4">e</span>
+        <span style="--i:5">l</span>
+        <span style="--i:6">l</span>
+        <span style="--i:7">e</span>
+        <span style="--i:8">c</span>
+        <span style="--i:9">t</span>
+        <span class="highlight" style="--i:10">X</span>
+      </h1>
+      <p class="brand-tagline">Exchange skills. Grow together.</p>
+    </div>
+
+    <!-- Glassmorphic Login Card -->
+    <div class="auth-card">
+      <div class="card-header">
+        <h2 class="card-title">Welcome Back</h2>
+        <p class="card-subtitle">Sign in to your account</p>
+      </div>
+
+      <!-- Error Alert -->
+      @if (errorMessage) {
+        <div class="alert-error" role="alert">
+          <span class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <form (ngSubmit)="onSubmit()" #loginForm="ngForm" autocomplete="off">
+        
+        <!-- Username Field -->
+        <div class="form-group">
+          <label for="username" class="form-label">Username</label>
+          <div class="input-wrapper">
+            <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+            <input
+              id="username"
+              type="text"
+              class="form-input"
+              placeholder="Enter your username"
+              [(ngModel)]="credentials.username"
+              name="username"
+              required
+              autocomplete="username"
+            />
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              class="form-input"
+              placeholder="Enter your password"
+              [(ngModel)]="credentials.password"
+              name="password"
+              required
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              {{ showPassword ? '🙈' : '👁️' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          id="login-submit-btn"
+          type="button"
+          class="submit-btn"
+          [class.loading]="isLoading"
+          [disabled]="isLoading"
+          (click)="onSubmit()"
+        >
+          @if (isLoading) {
+            <span class="spinner"></span>
+            <span>Signing in...</span>
+          } @else {
+            <span>Sign In</span>
+            <span class="btn-arrow">→</span>
+          }
+        </button>
+
+      </form>
+
+      <div class="card-footer">
+        <p class="mb-0">Don't have an account? <a routerLink="/register" class="link-action">Register here</a></p>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,802 @@
+<div class="admin-wrapper" (click)="closeDropdowns()">
+  <!-- Left Admin Sidebar Menu -->
+  <aside class="sidebar-panel" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header d-flex align-items-center justify-content-between px-3 py-4">
+      <div class="logo-area d-flex align-items-center gap-2">
+        <img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;">
+        <span class="logo-text fw-bold text-white fs-5" *ngIf="!isSidebarCollapsed">IntellectX <span class="badge bg-danger ms-1 font-xs">ADMIN</span></span>
+      </div>
+      <button class="btn btn-sm text-white-50 border-0 d-md-none" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav flex-grow-1 px-2">
+      <ul class="nav flex-column gap-1 list-unstyled">
+        <li>
+          <button class="nav-link-btn" [class.active]="adminSubTab === 'overview'" (click)="setAdminSubTab('overview')">
+            <i class="fa-solid fa-chart-pie nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Dashboard Overview</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" [class.active]="adminSubTab === 'peers'" (click)="setAdminSubTab('peers')">
+            <i class="fa-solid fa-users-gear nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Peer Management</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" [class.active]="adminSubTab === 'skills'" (click)="setAdminSubTab('skills')">
+            <i class="fa-solid fa-tags nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skill Audit</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" [class.active]="adminSubTab === 'disputes'" (click)="setAdminSubTab('disputes')">
+            <i class="fa-solid fa-scale-balanced nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Dispute Center</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" [class.active]="adminSubTab === 'ledger'" (click)="setAdminSubTab('ledger')">
+            <i class="fa-solid fa-file-invoice-dollar nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Ecosystem Ledger</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" [class.active]="adminSubTab === 'notifications'" (click)="setAdminSubTab('notifications')">
+            <i class="fa-solid fa-bell nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">System Notifications</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" [class.active]="adminSubTab === 'settings'" (click)="setAdminSubTab('settings')">
+            <i class="fa-solid fa-sliders nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">System Settings</span>
+          </button>
+        </li>
+
+        <li>
+          <button class="nav-link-btn position-relative" [class.active]="adminSubTab === 'messages'" (click)="setAdminSubTab('messages')">
+            <i class="fa-solid fa-envelope nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Support Messages</span>
+            <span class="position-absolute top-50 end-0 translate-middle-y badge rounded-pill bg-danger me-3" *ngIf="unreadSupportMessagesCount > 0">
+              {{ unreadSupportMessagesCount }}
+            </span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" [class.active]="adminSubTab === 'payments'" (click)="setAdminSubTab('payments')">
+            <i class="fa-solid fa-credit-card nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Payment Details</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Logout Action Footer -->
+    <div class="sidebar-footer p-3 border-top border-secondary-subtle">
+      <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 rounded-3" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span *ngIf="!isSidebarCollapsed">Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Main Content Panel -->
+  <main class="main-content-panel">
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar d-flex align-items-center justify-content-between px-4 py-3 bg-white shadow-xs rounded-4 mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-light rounded-circle p-2 sidebar-toggler" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        
+        <span class="text-neon-purple fw-bold fs-6 bg-dark-opacity px-3 py-1 rounded-pill">
+          Workspace: {{ adminSubTab.toUpperCase() }}
+        </span>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <!-- Notifications Menu -->
+        <div class="position-relative notification-dropdown">
+          <button class="btn btn-light rounded-circle p-2 position-relative" (click)="toggleNotifications($event)">
+            <i class="fa-solid fa-bell text-secondary fs-6"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+          </button>
+
+          <div class="dropdown-menu-custom shadow p-3 rounded-4" [class.show]="isNotificationsOpen" (click)="$event.stopPropagation()">
+            <h6 class="fw-bold mb-3 border-bottom pb-2">Notifications</h6>
+            <div class="d-flex flex-column gap-2 max-h-300 overflow-y-auto">
+              @for (n of notifications; track n.id) {
+                <div class="notification-item p-2 rounded-3" [class.bg-light]="n.isNew">
+                  <p class="small mb-1 text-dark" [class.fw-bold]="n.isNew">{{ n.text }}</p>
+                  <span class="text-muted small-time">{{ n.time }}</span>
+                </div>
+              } @empty {
+                <div class="text-center text-muted py-3 small">No notifications</div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- User profile details ,dropdown -->
+        <div class="position-relative user-dropdown">
+          <button class="btn btn-light d-flex align-items-center gap-2 rounded-pill px-3 py-1.5" (click)="toggleProfileDropdown($event)">
+            <img [src]="currentUser.profilePic || 'assets/default-avatar.svg'" (error)="$any($event.target).src = 'assets/default-avatar.svg'" alt="Profile" class="avatar rounded-circle border" style="width: 48px; height: 48px; object-fit: cover;" />
+            <span class="fw-semibold text-dark fs-6 d-none d-sm-inline">{{ currentUser.username }}</span>
+            <i class="fa-solid fa-chevron-down text-secondary font-xs"></i>
+          </button>
+
+          <!-- User dropdown list -->
+          <ul class="dropdown-menu-custom shadow rounded-4 p-2" [class.show]="isProfileDropdownOpen">
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setAdminSubTab('settings')">
+                <i class="fa-solid fa-gear"></i> System Rules
+              </button>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button class="dropdown-item text-danger py-2 px-3 rounded-3" (click)="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Header Diagnostic Banner -->
+    <div class="card border-0 rounded-4 shadow-sm bg-gradient-action text-white p-4 mb-4 banner-card">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <span class="fs-1"><i class="fa-solid fa-wrench text-warning"></i></span>
+          <div>
+            <h2 class="fw-bold mb-1">IntellectX System Workspace</h2>
+            <p class="mb-0 text-white-50">Oversee global barter variables, audit custom skills, track transactions, and manage peer accounts.</p>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2 px-3 py-2 rounded-pill status-pill bg-dark-opacity">
+          <span class="status-dot rounded-circle d-inline-block {{ systemStatusClass }}" style="width: 10px; height: 10px; box-shadow: 0 0 10px currentColor;"></span>
+          <span class="font-xs fw-bold text-white-50">{{ systemLiveStatus }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-TAB 1: DASHBOARD OVERVIEW -->
+    <div *ngIf="adminSubTab === 'overview'">
+      <!-- Scorecard-->
+      <div class="row g-4 mb-4">
+        <!-- Total Peers -->
+        <div class="col-xl-4 col-md-6">
+          <div class="card stat-card border-0 rounded-4 shadow-sm p-4 text-white bg-gradient-purple">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Total Registered Peers</span>
+                <h2 class="stat-val fw-bold mt-1 mb-0">{{ totalPeers }} peers</h2>
+              </div>
+              <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-users"></i></span>
+            </div>
+            <div class="stat-footer font-xs text-white-50">Registered students inside database</div>
+          </div>
+        </div>
+
+        <!-- Live Exchange Sessions -->
+        <div class="col-xl-4 col-md-6">
+          <div class="card stat-card border-0 rounded-4 shadow-sm p-4 text-white bg-gradient-blue">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Live Exchange Sessions</span>
+                <h2 class="stat-val fw-bold mt-1 mb-0">{{ liveSessions }} active</h2>
+              </div>
+              <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-bolt"></i></span>
+            </div>
+            <div class="stat-footer font-xs text-white-50">Ongoing and scheduled barters</div>
+          </div>
+        </div>
+
+        <!-- Global Circulation -->
+        <div class="col-xl-4 col-md-6">
+          <div class="card stat-card border-0 rounded-4 shadow-sm p-4 text-white bg-gradient-gold">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Global Coin Circulation</span>
+                <h2 class="stat-val fw-bold mt-1 mb-0">{{ globalCirculation | number:'1.0-0' }} coins</h2>
+              </div>
+              <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-coins"></i></span>
+            </div>
+            <div class="stat-footer font-xs text-white-50">Combined credit ledger pool sum</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Health check charts mock visualization -->
+      <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+        <h5 class="fw-bold mb-3 text-white d-flex align-items-center gap-2">
+          <i class="fa-solid fa-chart-line text-primary"></i> Platform Analytics & Barter Activity Charts
+        </h5>
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="p-4 rounded-4 bg-dark-opacity border border-secondary text-center d-flex flex-column justify-content-between" style="min-height: 250px;">
+              <h6 class="fw-bold text-white-50 text-start">Monthly Active Session Barters</h6>
+              <div class="d-flex align-items-end justify-content-between px-3 flex-grow-1 mb-3 mt-4" style="height: 120px;">
+                <div class="bg-primary opacity-25 rounded-top" style="width: 8%; height: 35%;"></div>
+                <div class="bg-primary opacity-50 rounded-top" style="width: 8%; height: 50%;"></div>
+                <div class="bg-primary opacity-75 rounded-top" style="width: 8%; height: 45%;"></div>
+                <div class="bg-primary rounded-top" style="width: 8%; height: 75%;"></div>
+                <div class="bg-neon-purple rounded-top" style="width: 8%; height: 60%; background: #9d4edd;"></div>
+                <div class="bg-neon-purple rounded-top" style="width: 8%; height: 90%; background: #9d4edd;"></div>
+                <div class="bg-neon-purple rounded-top" style="width: 8%; height: 95%; background: #9d4edd; box-shadow: 0 0 10px rgba(157, 78, 221, 0.4);"></div>
+              </div>
+              <div class="d-flex justify-content-between px-2 font-xs text-muted">
+                <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul (Active)</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="p-4 rounded-4 bg-dark-opacity border border-secondary h-100 d-flex flex-column justify-content-between" style="min-height: 250px;">
+              <h6 class="fw-bold text-white-50 text-start">Department Engagement</h6>
+              <div class="d-flex flex-column gap-3.5 mt-2">
+                <div>
+                  <div class="d-flex justify-content-between font-xs text-secondary-emphasis mb-1">
+                    <span>IT Department</span><span>58%</span>
+                  </div>
+                  <div class="progress" style="height: 6px;"><div class="progress-bar bg-primary" style="width: 58%;"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between font-xs text-secondary-emphasis mb-1">
+                    <span>Engineering</span><span>28%</span>
+                  </div>
+                  <div class="progress" style="height: 6px;"><div class="progress-bar bg-info" style="width: 28%;"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between font-xs text-secondary-emphasis mb-1">
+                    <span>Business Management</span><span>14%</span>
+                  </div>
+                  <div class="progress" style="height: 6px;"><div class="progress-bar bg-warning" style="width: 14%;"></div></div>
+                </div>
+              </div>
+              <span class="font-xs text-muted mt-2 d-block text-center">Calculated from registry profiles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Student Management-->
+    <div *ngIf="adminSubTab === 'peers'" class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+          <h4 class="fw-bold mb-1 text-dark d-flex align-items-center gap-2">
+            <i class="fa-solid fa-users-gear text-primary"></i> Peer User Registry & Accounts
+          </h4>
+          <p class="text-secondary small mb-0">Suspend or restore peer accounts violating barter or verification guidelines.</p>
+        </div>
+        <div class="input-group" style="width: 280px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 2px 12px;">
+          <span class="input-group-text border-0 bg-transparent text-secondary"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input type="text" class="form-control border-0 bg-transparent ps-0 text-white font-sm" placeholder="Search name, email, department..." [(ngModel)]="userSearchTerm" (input)="filterUsers()" />
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle border-0">
+          <thead>
+            <tr class="table-light">
+              <th class="border-0">Peer</th>
+              <th class="border-0">Department</th>
+              <th class="border-0 text-center">Reputation Score</th>
+              <th class="border-0 text-center">Coin Balance</th>
+              <th class="border-0 text-center">Account Status</th>
+              <th class="border-0 text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of filteredUsers; track user.id) {
+              <tr class="member-row" [class.suspended-row]="!user.isActive">
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <img [src]="user.profileImageUrl" alt="Avatar" class="avatar rounded-circle border shadow-xs" style="width: 36px; height: 36px; object-fit: cover;" />
+                    <div>
+                      <span class="fw-bold text-dark d-block">{{ user.username }}</span>
+                      <span class="font-xs text-muted">{{ user.email }}</span>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge bg-light text-secondary border font-xs">{{ user.department }}</span>
+                </td>
+                <td class="text-center font-sm" style="color: #0d9488;">
+                  <i class="fa-solid fa-shield-halved me-1"></i> {{ user.reputation }}
+                </td>
+                <td class="text-center fw-bold text-primary">
+                  {{ user.coins }} coins
+                </td>
+                <td class="text-center">
+                  <span class="badge" [class.bg-success-subtle]="user.isActive" [class.text-success]="user.isActive" [class.bg-danger-subtle]="!user.isActive" [class.text-danger]="!user.isActive">
+                    {{ user.isActive ? 'Active' : 'Suspended' }}
+                  </span>
+                </td>
+                <td class="text-end">
+                  <button type="button" class="btn btn-sm rounded-pill px-3" [class.btn-outline-danger]="user.isActive" [class.btn-success]="!user.isActive" (click)="toggleBlockUser(user)">
+                    {{ user.isActive ? 'Block User' : 'Restore Ban' }}
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="text-center py-4 text-muted small">No peers matched your query.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Skill Management-->
+    <div *ngIf="adminSubTab === 'skills'" class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+          <h4 class="fw-bold mb-1 text-dark d-flex align-items-center gap-2">
+            <i class="fa-solid fa-broom text-warning"></i> Skill Registry Audit Controls
+          </h4>
+          <p class="text-secondary small mb-0">Approve new peer custom skills or delete invalid/non-academic tags.</p>
+        </div>
+        <div class="input-group" style="width: 250px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 2px 12px;">
+          <span class="input-group-text border-0 bg-transparent text-secondary"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input type="text" class="form-control border-0 bg-transparent ps-0 text-white font-sm" placeholder="Filter skills..." [(ngModel)]="skillSearchTerm" (input)="filterSkills()" />
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle border-0">
+          <thead>
+            <tr class="table-light">
+              <th class="border-0">Skill Title</th>
+              <th class="border-0">Category</th>
+              <th class="border-0">Description</th>
+              <th class="border-0 text-end">Auditing Options</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (skill of filteredSkills; track skill.id) {
+              <tr class="member-row">
+                <td>
+                  <span class="fw-bold text-white font-sm">{{ skill.name }}</span>
+                </td>
+                <td>
+                  <span class="badge bg-light text-secondary border font-xs">{{ skill.category }}</span>
+                </td>
+                <td>
+                  <span class="font-xs text-muted text-truncate d-block" style="max-width: 300px;">{{ skill.description || 'No description provided' }}</span>
+                </td>
+                <td class="text-end">
+                  <div class="d-flex gap-2 justify-content-end">
+                    <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3" (click)="approveSkillListing(skill)">
+                      Approve
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3" (click)="deleteSkillListing(skill.id)">
+                      Remove
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="text-center py-4 text-muted small">No custom skills listed in registry.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!--  DISPUTE CENTER -->
+    <div *ngIf="adminSubTab === 'disputes'" class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-1 text-warning d-flex align-items-center gap-2">
+            <i class="fa-solid fa-scale-balanced text-warning"></i> Dispute Center & Escrow Holds
+          </h4>
+          <p class="text-secondary small mb-0">Escrow credits are frozen here when students submit complaints. Review Zoom attendance logs and select the destination wallet.</p>
+        </div>
+        <span class="badge bg-warning-subtle text-warning px-3 py-2 rounded-pill font-xs">
+          <i class="fa-solid fa-shield-halved me-1"></i> {{ disputedSessions.length }} Pending Disputes
+        </span>
+      </div>
+
+      <div class="row g-4">
+        @for (dispute of disputedSessions; track dispute.id) {
+          <div class="col-xl-6">
+            <div class="p-4 rounded-4 dispute-card-premium h-100 d-flex flex-column justify-content-between">
+              <div>
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary-subtle">
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="bg-danger bg-opacity-20 text-danger p-2 rounded-3">
+                      <i class="fa-solid fa-gavel fs-5"></i>
+                    </div>
+                    <div>
+                      <h6 class="fw-bold text-white mb-0">{{ dispute.title }}</h6>
+                      <span class="text-white-50 font-xs">Session ID: #{{ dispute.id }}</span>
+                    </div>
+                  </div>
+                  <span class="badge bg-danger text-white rounded-pill px-3 py-1.5 font-xs shadow-sm">
+                    <i class="fa-solid fa-lock me-1"></i> Frozen Escrow
+                  </span>
+                </div>
+
+                <!-- Dispute Meta Grid -->
+                <div class="zoom-sync-box p-3 mb-3">
+                  <div class="row g-2 font-xs">
+                    <div class="col-6">
+                      <span class="text-secondary"><i class="fa-solid fa-chalkboard-user me-1 text-info"></i> <b>Teacher:</b></span>
+                      <span class="text-white ms-1 fw-medium">{{ dispute.teacherName }}</span>
+                    </div>
+                    <div class="col-6">
+                      <span class="text-secondary"><i class="fa-solid fa-user-graduate me-1 text-primary"></i> <b>Learner:</b></span>
+                      <span class="text-white ms-1 fw-medium">{{ dispute.learnerName }}</span>
+                    </div>
+                    <div class="col-12 mt-1">
+                      <span class="text-secondary"><i class="fa-solid fa-coins me-1 text-warning"></i> <b>Escrow Lock:</b></span>
+                      <span class="text-warning fw-bold ms-1">{{ dispute.escrowCoins }} Coin</span>
+                    </div>
+                  </div>
+
+                  <!-- Dispute Reason Quote Box -->
+                  <div class="mt-2.5 p-2.5 rounded-3 bg-warning bg-opacity-10 border-start border-warning border-3">
+                    <span class="font-xs text-warning fw-semibold d-block mb-1">
+                      <i class="fa-solid fa-triangle-exclamation me-1"></i> Dispute Reason:
+                    </span>
+                    <span class="font-xs text-white font-italic">"{{ dispute.reason }}"</span>
+                  </div>
+                </div>
+
+                <!-- Zoom Attendance Sync Breakdown Card -->
+                <div class="zoom-sync-box p-3">
+                  <div class="d-flex align-items-center justify-content-between mb-2.5">
+                    <span class="text-white font-xs fw-bold d-flex align-items-center gap-1.5">
+                      <i class="fa-solid fa-video text-info"></i> Zoom Attendance Sync
+                    </span>
+                    <span class="badge meeting-id-pill rounded-pill font-xs px-2.5 py-1">
+                      ID: {{ dispute.meetingId }}
+                    </span>
+                  </div>
+
+                  <div class="row g-2 font-xs">
+                    <!-- Teacher Attendance Sub-Card -->
+                    <div class="col-6">
+                      <div class="zoom-attendance-card" 
+                           [class.status-present]="dispute.teacherDurationMins >= 20"
+                           [class.status-absent]="dispute.teacherDurationMins < 20">
+                        <div class="fw-bold mb-1.5 d-flex align-items-center justify-content-between">
+                          <span><i class="fa-solid fa-user-tie me-1"></i> Teacher</span>
+                          <span class="fw-extrabold">{{ dispute.teacherDurationMins }} mins</span>
+                        </div>
+                        <div class="font-mono text-white-50 font-xs d-flex align-items-center gap-1 mb-1">
+                          <i class="fa-solid fa-right-to-bracket text-success opacity-75"></i> <b>Joined:</b> {{ dispute.teacherJoinTime }}
+                        </div>
+                        <div class="font-mono text-white-50 font-xs d-flex align-items-center gap-1">
+                          <i class="fa-solid fa-right-from-bracket text-danger opacity-75"></i> <b>Left:</b> {{ dispute.teacherLeaveTime }}
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Learner Attendance Sub-Card -->
+                    <div class="col-6">
+                      <div class="zoom-attendance-card" 
+                           [class.status-present]="dispute.learnerDurationMins >= 20"
+                           [class.status-absent]="dispute.learnerDurationMins < 20">
+                        <div class="fw-bold mb-1.5 d-flex align-items-center justify-content-between">
+                          <span><i class="fa-solid fa-user-graduate me-1"></i> Learner</span>
+                          <span class="fw-extrabold">{{ dispute.learnerDurationMins }} mins</span>
+                        </div>
+                        <div class="font-mono text-white-50 font-xs d-flex align-items-center gap-1 mb-1">
+                          <i class="fa-solid fa-right-to-bracket text-success opacity-75"></i> <b>Joined:</b> {{ dispute.learnerJoinTime }}
+                        </div>
+                        <div class="font-mono text-white-50 font-xs d-flex align-items-center gap-1">
+                          <i class="fa-solid fa-right-from-bracket text-danger opacity-75"></i> <b>Left:</b> {{ dispute.learnerLeaveTime }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Verdict Buttons -->
+              <div class="d-flex gap-2.5 mt-3">
+                <button type="button" 
+                        class="btn btn-sm rounded-pill py-2.5 px-3 flex-grow-1 fw-bold font-xs transition-all shadow-sm"
+                        [class.btn-success]="dispute.teacherDurationMins >= 20"
+                        [class.btn-outline-success]="dispute.teacherDurationMins < 20"
+                        (click)="resolveDispute(dispute, 'RELEASE')">
+                  <i class="fa-solid fa-circle-check me-1.5 fs-6"></i> Release to Teacher
+                </button>
+                <button type="button" 
+                        class="btn btn-sm rounded-pill py-2.5 px-3 flex-grow-1 fw-bold font-xs transition-all shadow-sm"
+                        [class.btn-danger]="dispute.teacherDurationMins === 0"
+                        [class.btn-outline-danger]="dispute.teacherDurationMins >= 20"
+                        (click)="resolveDispute(dispute, 'REFUND')">
+                  <i class="fa-solid fa-rotate-left me-1.5 fs-6"></i> Refund to Learner
+                </button>
+              </div>
+
+            </div>
+          </div>
+        } @empty {
+          <div class="text-center py-5 text-muted small w-100">All session disputes resolved. No actions required.</div>
+        }
+      </div>
+    </div>
+
+    <!-- Coin Transactions Ledger-->
+    <div *ngIf="adminSubTab === 'ledger'" class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+      <h5 class="fw-bold mb-1 text-dark d-flex align-items-center gap-2">
+        <i class="fa-solid fa-scroll text-info"></i> Ecosystem Transaction Ledger & Logs
+      </h5>
+      <p class="text-secondary small mb-4">Ecosystem check logging: audit credits transfer logs, claims audits, and signup platforms transactions.</p>
+
+      <div class="d-flex flex-column gap-3">
+        @for (log of auditLogs; track log.id) {
+          <div class="p-3 rounded-4 border bg-dark-opacity d-flex justify-content-between align-items-center border-light">
+            <div>
+              <span class="badge mb-1 font-xs" 
+                    [class.bg-primary]="log.type==='SIGNUP_BONUS'"
+                    [class.bg-success]="log.type==='BARTER_REWARD' || log.type==='USER_UNBAN' || log.type==='SKILL_APPROVED'"
+                    [class.bg-warning]="log.type==='RESOURCE_UPLOAD_REWARD'"
+                    [class.bg-danger]="log.type==='USER_SUSPEND'"
+                    [class.bg-info]="log.type==='DAILY_BONUS_CLAIM' || log.type==='ARBITRATION_RESOLVED' || log.type==='SYSTEM_CONFIG_UPDATED'">
+                {{ log.type.split('_').join(' ') }}
+              </span>
+              <p class="mb-0 text-white font-sm mt-1">{{ log.desc }}</p>
+              <span class="font-xs text-muted d-block mt-0.5">{{ log.timestamp | date:'medium' }}</span>
+            </div>
+            <div class="text-end" *ngIf="log.amount > 0">
+              <span class="fw-bold fs-6 text-primary">
+                {{ log.amount }} coins
+              </span>
+            </div>
+          </div>
+        } @empty {
+          <div class="text-center text-muted py-5 small">No transactional log ledgers tracked.</div>
+        }
+      </div>
+    </div>
+
+    <!--SYSTEM SETTINGS -->
+    <div *ngIf="adminSubTab === 'settings'" class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+      <h4 class="fw-bold mb-1 text-white d-flex align-items-center gap-2">
+        <i class="fa-solid fa-gear text-secondary"></i> Global Ecosystem Configuration Rules
+      </h4>
+      <p class="text-secondary small mb-4">Adjust default coin allocations, transaction holds, and inflation boundaries for IntellectX economy balance.</p>
+
+      <form (submit)="saveGlobalSettings()" class="d-flex flex-column gap-4">
+        <!-- Welcome coins -->
+        <div>
+          <label class="form-label text-secondary small fw-semibold">Free Welcome Coins (Registration Bonus)</label>
+          <input 
+            type="number" 
+            class="form-control text-white border-secondary bg-transparent rounded-3" 
+            style="max-width: 300px;" 
+            [(ngModel)]="welcomeCoins" 
+            name="welcomeCoins"
+            min="0"
+            max="100"
+          />
+          <span class="font-xs text-muted mt-1 d-block">Number of free barter coins credited instantly to a student upon new account signup.</span>
+        </div>
+
+        <!-- Escrow Hold Days -->
+        <div>
+          <label class="form-label text-secondary small fw-semibold">Dispute Freeze Hold Duration (Days)</label>
+          <input 
+            type="number" 
+            class="form-control text-white border-secondary bg-transparent rounded-3" 
+            style="max-width: 300px;" 
+            [(ngModel)]="disputeHoldDays" 
+            name="disputeHoldDays"
+            min="1"
+            max="90"
+          />
+          <span class="font-xs text-muted mt-1 d-block">Number of days coins remain frozen in escrow if a barter dispute rating report is opened.</span>
+        </div>
+
+        <!-- Platform transaction fees -->
+        <div>
+          <label class="form-label text-secondary small fw-semibold">Global Platform Barter Fee (Coins)</label>
+          <input 
+            type="number" 
+            class="form-control text-white border-secondary bg-transparent rounded-3" 
+            style="max-width: 300px;" 
+            [(ngModel)]="transactionFee" 
+            name="transactionFee"
+            min="0"
+            max="5"
+            step="0.1"
+          />
+          <span class="font-xs text-muted mt-1 d-block">Platform tax coins deducted during a complete verification transaction (Default: 0).</span>
+        </div>
+
+        <!-- Daily Claim cap -->
+        <div>
+          <label class="form-label text-secondary small fw-semibold">Daily Non-Barter Earnings Limit (Max Daily Earned Coins)</label>
+          <input 
+            type="number" 
+            class="form-control text-white border-secondary bg-transparent rounded-3" 
+            style="max-width: 300px;" 
+            [(ngModel)]="maxDailyNonBarterCoins" 
+            name="maxDailyNonBarterCoins"
+            min="0.5"
+            max="10.0"
+            step="0.5"
+          />
+          <span class="font-xs text-muted mt-1 d-block">Maximum non-teaching coins a peer can earn daily through check-ins and resource shares to prevent inflation.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary rounded-3 fw-bold mt-2" style="max-width: 300px;">
+          Save Global System Rules
+        </button>
+      </form>
+    </div>
+
+    <!--SYSTEM NOTIFICATIONS -->
+    <div *ngIf="adminSubTab === 'notifications'" class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+          <h4 class="fw-bold mb-1 text-white d-flex align-items-center gap-2">
+            <i class="fa-solid fa-bell text-warning"></i> Admin System Notifications
+          </h4>
+          <p class="text-secondary small mb-0">Review system warnings, audit alerts, and coin freezing disputes sent to your workspace.</p>
+        </div>
+        <button class="btn btn-sm btn-outline-light rounded-pill px-3" (click)="markAllAdminNotificationsAsRead()" [disabled]="unreadNotificationsCount === 0">
+          Mark All as Read
+        </button>
+      </div>
+
+      <div class="d-flex flex-column gap-3">
+        @for (n of notifications; track n.id) {
+          <div class="p-3 rounded-4 border d-flex justify-content-between align-items-center"
+               [class.border-warning]="n.isNew" [class.border-secondary-subtle]="!n.isNew"
+               [style.background]="n.isNew ? 'rgba(245, 158, 11, 0.05)' : 'rgba(255, 255, 255, 0.02)'">
+            <div class="d-flex align-items-start gap-3">
+              <span class="fs-4"><i class="fa-solid" [class.fa-coins]="n.type==='coin'" [class.fa-scale-balanced]="n.type==='session'" [class.fa-bell]="n.type!=='coin' && n.type!=='session'"></i></span>
+              <div>
+                <p class="mb-0 text-white font-sm" [class.fw-bold]="n.isNew">{{ n.text }}</p>
+                <span class="font-xs text-muted d-block mt-1">{{ n.time }}</span>
+              </div>
+            </div>
+            <div>
+              <button *ngIf="n.isNew" (click)="markAdminNotificationAsRead(n)" class="btn btn-sm btn-outline-warning rounded-pill px-2.5 py-1 font-xs">
+                Mark Read
+              </button>
+              <span *ngIf="!n.isNew" class="badge bg-secondary-subtle text-secondary rounded-pill font-xs px-2.5 py-1">Read</span>
+            </div>
+          </div>
+        } @empty {
+          <div class="text-center text-muted py-5 small">No notifications received in your workspace yet.</div>
+        }
+      </div>
+    </div>
+
+    <!-- (User Messages)-->
+    <div *ngIf="adminSubTab === 'messages'" class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+          <h4 class="fw-bold mb-1 text-white d-flex align-items-center gap-2">
+            <i class="fa-solid fa-envelope text-info"></i> User Support Messages
+          </h4>
+          <p class="text-secondary small mb-0">Review messages submitted by users through the Contact Us page.</p>
+        </div>
+      </div>
+
+      <div class="d-flex flex-column gap-3">
+        @for (msg of supportMessages; track msg.id) {
+          <div class="p-4 rounded-4 border" 
+               [class.border-warning]="!msg.isRead" 
+               [class.border-secondary-subtle]="msg.isRead"
+               [style.background]="!msg.isRead ? 'rgba(245, 158, 11, 0.05)' : 'rgba(255, 255, 255, 0.02)'">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div>
+                <h6 class="fw-bold text-white mb-1">
+                  {{ msg.subject }}
+                  <span *ngIf="!msg.isRead" class="badge bg-warning text-dark font-xs ms-2 align-middle">New</span>
+                </h6>
+                <div class="font-xs text-muted d-flex gap-3 mt-2">
+                  <span><i class="fa-solid fa-user me-1"></i> {{ msg.senderName }}</span>
+                  <span><i class="fa-solid fa-envelope me-1"></i> {{ msg.senderEmail }}</span>
+                  <span><i class="fa-regular fa-clock me-1"></i> {{ msg.createdAt | date:'medium' }}</span>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button (click)="replyToSupportMessage(msg)" class="btn btn-sm btn-outline-info rounded-pill px-3 py-1">
+                  <i class="fa-solid fa-reply me-1"></i> Reply
+                </button>
+                <button *ngIf="!msg.isRead" (click)="markSupportMessageAsRead(msg)" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1">
+                  Mark as Read
+                </button>
+                <span *ngIf="msg.isRead" class="badge bg-secondary-subtle text-secondary rounded-pill font-xs px-2.5 py-1 mt-1">Read</span>
+              </div>
+            </div>
+            <div class="p-3 bg-dark-opacity rounded-3 text-white-50 font-sm border border-secondary" style="white-space: pre-wrap;">
+              {{ msg.message }}
+            </div>
+          </div>
+        } @empty {
+          <div class="text-center text-muted py-5 small">No support messages found.</div>
+        }
+      </div>
+    </div>
+    
+    <!--PAYMENT DETAILS -->
+    <div *ngIf="adminSubTab === 'payments'">
+      <div class="card border-0 rounded-4 shadow-sm p-4">
+        <h4 class="fw-bold mb-4 d-flex align-items-center gap-2">
+          <i class="fa-solid fa-credit-card text-success"></i> User Payment Records
+        </h4>
+        <div class="table-responsive">
+          <table class="table align-middle border-0 custom-table">
+            <thead>
+              <tr class="table-light text-secondary font-sm">
+                <th class="border-0 rounded-start px-3 py-3">Transaction ID</th>
+                <th class="border-0 px-3 py-3">User</th>
+                <th class="border-0 px-3 py-3">Coins Bought</th>
+                <th class="border-0 px-3 py-3">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (tx of paymentTransactions; track tx.id) {
+                <tr class="border-bottom hover-bg-light transition-all">
+                  <td class="px-3 py-3 fw-bold text-dark">#TX-{{ tx.id }}</td>
+                  <td class="px-3 py-3 text-secondary">{{ tx.user }}</td>
+                  <td class="px-3 py-3">
+                    <span class="badge bg-warning-subtle text-warning border px-2 py-1 rounded-pill">
+                      +{{ tx.amount }} Coins
+                    </span>
+                  </td>
+                  <td class="px-3 py-3 text-muted font-xs">{{ tx.timestamp | date:'medium' }}</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="text-center py-5 text-muted">
+                    No payment records found.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+  </main>
+</div>
+
+<!-- Reply Modal Overlay -->
+<div class="modal-overlay" *ngIf="selectedMessageForReply">
+  <div class="modal-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold mb-0 text-white">Reply to {{ selectedMessageForReply.senderName }}</h5>
+      <button class="btn btn-sm btn-link text-secondary text-decoration-none" (click)="closeReplyModal()">
+        <i class="fa-solid fa-times fs-5"></i>
+      </button>
+    </div>
+    <div class="mb-3">
+      <label class="form-label text-secondary font-sm">Message content</label>
+      <div class="p-3 bg-dark-opacity rounded-3 text-white-50 font-sm border border-secondary" style="white-space: pre-wrap; max-height: 100px; overflow-y: auto;">
+        {{ selectedMessageForReply.message }}
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="form-label text-secondary font-sm">Your Reply</label>
+      <textarea class="form-control" rows="4" placeholder="Type your reply here..." [(ngModel)]="replyText"></textarea>
+    </div>
+    <div class="d-flex justify-content-end gap-2">
+      <button class="btn btn-outline-secondary rounded-pill px-4" (click)="closeReplyModal()">Cancel</button>
+      <button class="btn btn-primary rounded-pill px-4" [disabled]="!replyText.trim()" (click)="sendReply()">
+        <i class="fa-solid fa-paper-plane me-1"></i> Send Reply
+      </button>
+    </div>
+  </div>
+</div>

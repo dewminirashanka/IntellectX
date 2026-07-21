@@ -1,0 +1,667 @@
+<div class="dashboard-wrapper" (click)="closeDropdowns()">
+  <!-- Left Sidebar Menu -->
+  <aside class="sidebar-panel" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header d-flex align-items-center justify-content-between px-3 py-4">
+      <div class="logo-area d-flex align-items-center gap-2">
+        <span class="logo-icon"><img src="assets/logo.png" alt="Logo" class="logo-image"
+            style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></span>
+        <span class="logo-text fw-bold text-white fs-5" *ngIf="!isSidebarCollapsed">Intellect<span
+            class="text-neon-purple" style="color: #9d4edd;">X</span></span>
+      </div>
+      <button class="btn btn-sm text-white-50 border-0 d-md-none" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav flex-grow-1 px-2">
+      <ul class="nav flex-column gap-1 list-unstyled">
+        <li>
+          <button class="nav-link-btn active" (click)="setTab('dashboard')">
+            <i class="fa-solid fa-chart-line nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('profile')">
+            <i class="fa-solid fa-user nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">My Profile</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('skills')">
+            <i class="fa-solid fa-lightbulb nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skills Registry</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('proposals')">
+            <i class="fa-solid fa-envelope-open-text nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skill Requests</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('sessions')">
+            <i class="fa-solid fa-handshake nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Exchange Sessions</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/resources" routerLinkActive="active">
+            <i class="fa-solid fa-book-open nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Knowledge Resources</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/messages" routerLinkActive="active">
+            <i class="fa-solid fa-comment nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Messages</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn position-relative" routerLink="/dashboard/notifications"
+            routerLinkActive="active">
+            <i class="fa-solid fa-bell nav-icon"></i>
+            <span
+              class="position-absolute top-50 start-0 translate-middle badge rounded-pill bg-danger border border-light"
+              style="font-size: 0.6rem; margin-left: 28px; margin-top: -8px;" *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Notifications</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('buy-coins')" [class.active]="activeTab === 'buy-coins'">
+            <i class="fa-solid fa-coins nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Earn/Buy Coins</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('points')">
+            <i class="fa-solid fa-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Points & Badges</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('leaderboard')">
+            <i class="fa-solid fa-ranking-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Leaderboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('settings')">
+            <i class="fa-solid fa-gears nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Settings</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top border-secondary-subtle">
+      <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 rounded-3"
+        (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span *ngIf="!isSidebarCollapsed">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Main Content Panel -->
+  <main class="main-content-panel">
+    <!-- Top Navigation Bar -->
+    <header
+      class="top-navbar d-flex align-items-center justify-content-between px-4 py-3 bg-white shadow-xs rounded-4 mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <!-- Sidebar toggler for desktop/mobile -->
+        <button class="btn btn-light rounded-circle p-2 sidebar-toggler"
+          (click)="isSidebarCollapsed = !isSidebarCollapsed">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+
+        <!-- Search bar -->
+        <div class="input-group top-search-bar d-none d-md-flex">
+          <span class="input-group-text border-0 bg-light-subtle text-secondary"><i
+              class="fa-solid fa-magnifying-glass"></i></span>
+          <input type="text" class="form-control border-0 bg-light-subtle ps-0"
+            placeholder="Search skills, sessions, articles..." [(ngModel)]="searchQuery" />
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <!-- Notifications Menu -->
+        <div class="position-relative notification-dropdown">
+          <button class="btn btn-light rounded-circle p-2 position-relative" (click)="toggleNotifications($event)">
+            <i class="fa-solid fa-bell text-secondary fs-6"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+          </button>
+
+          <!-- Notifications Dropdown List -->
+          <div class="dropdown-menu-custom shadow p-3 rounded-4" [class.show]="isNotificationsOpen"
+            (click)="$event.stopPropagation()">
+            <h6 class="fw-bold mb-3 border-bottom pb-2">Notifications</h6>
+            <div class="d-flex flex-column gap-2 max-h-300 overflow-y-auto">
+              @for (n of notifications; track n.id) {
+              <div class="notification-item p-2 rounded-3" [class.bg-light]="n.isNew">
+                <p class="small mb-1 text-dark" [class.fw-bold]="n.isNew">{{ n.text }}</p>
+                <span class="text-muted small-time">{{ n.time }}</span>
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- User profile details & dropdown -->
+        <div class="position-relative user-dropdown">
+          <button class="btn btn-light d-flex align-items-center gap-2 rounded-pill px-3 py-1.5"
+            (click)="toggleProfileDropdown($event)">
+            <img [src]="currentUser.profilePic || 'assets/default-avatar.svg'" (error)="$any($event.target).src = 'assets/default-avatar.svg'" alt="Profile" class="avatar rounded-circle border" />
+            <span class="fw-semibold text-dark fs-6 d-none d-sm-inline">{{ currentUser.username }}</span>
+            <i class="fa-solid fa-chevron-down text-secondary font-xs"></i>
+          </button>
+
+          <!-- User dropdown list -->
+          <ul class="dropdown-menu-custom shadow rounded-4 p-2" [class.show]="isProfileDropdownOpen">
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setTab('profile')">
+                <i class="fa-solid fa-user me-2 text-primary"></i> My Profile
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setTab('settings')">
+                <i class="fa-solid fa-gear me-2 text-secondary"></i> Settings
+              </button>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <button class="dropdown-item text-danger py-2 px-3 rounded-3" (click)="logout()">
+                <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Main Statistics Grid -->
+    <div class="row g-4 mb-4" *ngIf="activeTab === 'dashboard'">
+      <!-- Total Skills Offered -->
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-purple p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Skills Offered</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.skillsOffered }}</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-lightbulb"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Active listings</div>
+        </div>
+      </div>
+
+      <!-- Total Skills Wanted -->
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-blue p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Skills Wanted</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.skillsWanted }}</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-magnifying-glass"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Sought skills</div>
+        </div>
+      </div>
+
+      <!-- Pending Exchange Requests -->
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-orange p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Pending Requests</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.pendingRequests }}</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-envelope"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Awaiting approval</div>
+        </div>
+      </div>
+
+      <!-- Active Sessions -->
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-green p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Active Sessions</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.activeSessions }}</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-arrows-rotate"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">In progress now</div>
+        </div>
+      </div>
+
+      <!-- Completed Sessions -->
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-cyan p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Completed Sessions</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.completedSessions }}</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-circle-check"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Successful exchanges</div>
+        </div>
+      </div>
+
+      <!-- Knowledge Resources Shared -->
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-dark p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Resources Shared</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.resourcesShared }}</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-book"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Uploads registry</div>
+        </div>
+      </div>
+
+      <!-- User Points -->
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-pink p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Earned Points</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.userPoints }} pts</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-star"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Wallet ledger balance</div>
+        </div>
+      </div>
+
+      <!-- Reputation Score -->
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-teal p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Reputation Score</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.reputationScore }}</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-shield-halved"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Quality rating metrics</div>
+        </div>
+      </div>
+    </div>
+
+    <!--BUY COINS NEW -->
+    <div *ngIf="activeTab === 'buy-coins'">
+      <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+          <div>
+            <h4 class="fw-bold text-white mb-1"><i class="fa-solid fa-coins"></i> Buy Time-Credits (Coins)</h4>
+            <p class="text-secondary small mb-0">Running low on coins? Top up your balance to keep exchanging skills.
+            </p>
+          </div>
+          <div class="text-end">
+            <span class="d-block text-secondary small">Current Balance</span>
+            <h3 class="fw-bold text-warning mb-0">{{ stats.userPoints }}</h3>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Package 1 -->
+          <div class="col-md-4">
+            <div class="card border border-secondary-subtle rounded-4 h-100 p-4 text-center hover-lift transition-all">
+              <div
+                class="bg-dark-opacity rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-3"
+                style="width: 60px; height: 60px;">
+                <i class="fa-solid fa-coins text-warning fs-3"></i>
+              </div>
+              <h5 class="fw-bold text-white mb-1">Starter Pack</h5>
+              <h3 class="fw-bold text-warning mb-3">5 Coins</h3>
+              <p class="text-secondary small mb-4">Perfect for trying out the platform.</p>
+              <h2 class="fw-bold text-white mb-4">Rs. 1500.00</h2>
+              <button class="btn btn-outline-warning w-100 rounded-pill" (click)="openBuyModal(5, 1500.00)">Buy
+                Now</button>
+            </div>
+          </div>
+          <!-- Package 2 -->
+          <div class="col-md-4">
+            <div
+              class="card border border-warning rounded-4 h-100 p-4 text-center hover-lift transition-all position-relative overflow-hidden"
+              style="background: rgba(245, 158, 11, 0.05);">
+              <div
+                class="position-absolute top-0 start-50 translate-middle-x bg-warning text-dark font-xs fw-bold px-3 py-1 rounded-bottom">
+                POPULAR</div>
+              <div
+                class="bg-warning-subtle text-warning rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-3 mt-3"
+                style="width: 60px; height: 60px;">
+                <i class="fa-solid fa-gem fs-3"></i>
+              </div>
+              <h5 class="fw-bold text-white mb-1">Value Pack</h5>
+              <h3 class="fw-bold text-warning mb-3">15 Coins</h3>
+              <p class="text-secondary small mb-4">Great for regular learners.</p>
+              <h2 class="fw-bold text-white mb-4">Rs. 3600.00 <span
+                  class="text-secondary fs-6 text-decoration-line-through">Rs. 4500.00</span></h2>
+              <button class="btn btn-warning w-100 rounded-pill text-dark fw-bold"
+                (click)="openBuyModal(15, 3600.00)">Buy Now</button>
+            </div>
+          </div>
+          <!-- Package 3 -->
+          <div class="col-md-4">
+            <div class="card border border-secondary-subtle rounded-4 h-100 p-4 text-center hover-lift transition-all">
+              <div
+                class="bg-dark-opacity rounded-circle d-inline-flex align-items-center justify-content-center mx-auto mb-3"
+                style="width: 60px; height: 60px;">
+                <i class="fa-solid fa-crown text-warning fs-3"></i>
+              </div>
+              <h5 class="fw-bold text-white mb-1">Pro Pack</h5>
+              <h3 class="fw-bold text-warning mb-3">50 Coins</h3>
+              <p class="text-secondary small mb-4">For heavy users and experts.</p>
+              <h2 class="fw-bold text-white mb-4">Rs. 10500.00 <span
+                  class="text-secondary fs-6 text-decoration-line-through">Rs. 15000.00</span></h2>
+              <button class="btn btn-outline-warning w-100 rounded-pill" (click)="openBuyModal(50, 10500.00)">Buy
+                Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Details Grid -->
+    <div class="row g-4" *ngIf="activeTab === 'dashboard'">
+      <!-- Left Column -->
+      <div class="col-lg-8 d-flex flex-column gap-4">
+
+        <!-- Upcoming Sessions Panel -->
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-calendar-days text-primary"></i> Upcoming Exchange Sessions
+          </h4>
+          <div class="table-responsive">
+            <table class="table align-middle border-0">
+              <thead>
+                <tr class="table-light">
+                  <th class="border-0">Session Title</th>
+                  <th class="border-0">Date & Time</th>
+                  <th class="border-0">Partner</th>
+                  <th class="border-0 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (session of upcomingSessions; track session.id) {
+                <tr>
+                  <td class="fw-bold text-dark">{{ session.title }}</td>
+                  <td class="text-secondary small">{{ session.dateTime }}</td>
+                  <td>{{ session.partner }}</td>
+                  <td class="text-center">
+                    <span class="badge" [class.bg-success-subtle]="session.status === 'CONFIRMED'"
+                      [class.text-success]="session.status === 'CONFIRMED'"
+                      [class.bg-warning-subtle]="session.status === 'PENDING'"
+                      [class.text-warning]="session.status === 'PENDING'">
+                      {{ session.status }}
+                    </span>
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Activity Feed -->
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-primary"></i> Recent Activity Log
+          </h4>
+          <div class="d-flex flex-column gap-3">
+            @for (act of recentActivities; track act.id) {
+            <div
+              class="activity-row d-flex align-items-center justify-content-between p-3 bg-light rounded-4 border border-light-subtle">
+              <div class="d-flex align-items-center gap-3">
+                <div
+                  class="activity-icon-box bg-white rounded-3 shadow-xs p-2 d-flex align-items-center justify-content-center">
+                  <i [class]="'fa-solid ' + act.icon + ' ' + act.colorClass + ' fs-5'"></i>
+                </div>
+                <div>
+                  <p class="mb-0 text-dark fw-medium">{{ act.text }}</p>
+                  <span class="text-muted font-xs">{{ act.time }}</span>
+                </div>
+              </div>
+              <span class="badge bg-light border text-secondary rounded-pill">View</span>
+            </div>
+            }
+          </div>
+        </div>
+
+        <!-- Popular Skills Registry -->
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h4 class="fw-bold mb-4 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-fire text-danger"></i> Skill Demands & Popular Trends
+          </h4>
+          <div class="row g-4">
+            <div class="col-md-6 border-end border-light-subtle">
+              <h6 class="fw-bold text-secondary text-uppercase mb-3 font-xs">Most Requested Skills</h6>
+              <div class="d-flex flex-column gap-3">
+                @for (ps of popularSkills; track $index) {
+                <div class="d-flex align-items-center justify-content-between">
+                  <div>
+                    <p class="mb-0 fw-semibold text-dark">{{ ps.name }}</p>
+                    <span class="text-muted font-xs">Category: {{ ps.category }}</span>
+                  </div>
+                  <span class="badge bg-primary-subtle text-primary rounded-pill px-3">{{ ps.requestCount }}
+                    requests</span>
+                </div>
+                }
+              </div>
+            </div>
+
+            <div class="col-md-6 ps-md-4">
+              <h6 class="fw-bold text-secondary text-uppercase mb-3 font-xs">Trending Categories</h6>
+              <div class="d-flex flex-column gap-4">
+                @for (tc of trendingCategories; track $index) {
+                <div>
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-semibold text-dark">{{ tc.name }}</span>
+                    <span class="fw-bold text-secondary font-xs">{{ tc.percentage }}%</span>
+                  </div>
+                  <div class="progress rounded-pill bg-light" style="height: 8px;">
+                    <div class="progress-bar rounded-pill" [class]="tc.colorClass" [style.width]="tc.barWidth"></div>
+                  </div>
+                </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matched Partners -->
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-users text-primary"></i> Matched Barter Partners (Suggested)
+          </h4>
+          <div class="row g-3">
+            @for (partner of matchedPartners; track partner.id) {
+            <div class="col-md-6">
+              <div class="card h-100 border border-light-subtle rounded-4 p-3 bg-light-subtle">
+                <h5 class="fw-bold mb-1"><i class="fa-solid fa-user me-1 text-secondary"></i> {{ partner.partnerUsername
+                  }}</h5>
+                <p class="text-muted small mb-2">Category: {{ partner.category }}</p>
+                <p class="small text-secondary mb-3">Matched Skill: <b>{{ partner.matchedSkillName }}</b></p>
+                <button class="btn btn-outline-primary btn-sm rounded-3 w-100" (click)="sendProposal(partner.id)">
+                  Send Exchange Proposal
+                </button>
+              </div>
+            </div>
+            } @empty {
+            <div class="col-12 text-center text-muted small">No direct match suggestions available at this time.</div>
+            }
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Quick Actions, Leaderboard, Notifications Panel -->
+      <div class="col-lg-4 d-flex flex-column gap-4">
+
+        <!-- Quick Actions Panel -->
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-gradient-action text-white">
+          <h4 class="fw-bold mb-3 text-white"><i class="fa-solid fa-bolt text-warning me-2"></i> Quick Actions</h4>
+          <div class="d-grid gap-3">
+            <button
+              class="btn btn-white-hover d-flex align-items-center gap-3 p-3 text-start rounded-4 text-white border border-white-20"
+              (click)="onAddSkill()">
+              <span class="fs-4"><i class="fa-solid fa-plus text-warning"></i></span>
+              <div>
+                <h6 class="fw-bold mb-0">Register New Skill</h6>
+                <span class="font-xs text-white-50">Add to your barter catalog</span>
+              </div>
+            </button>
+            <button
+              class="btn btn-white-hover d-flex align-items-center gap-3 p-3 text-start rounded-4 text-white border border-white-20"
+              (click)="onRequestExchange()">
+              <span class="fs-4"><i class="fa-solid fa-arrows-rotate text-info"></i></span>
+              <div>
+                <h6 class="fw-bold mb-0">Request Exchange</h6>
+                <span class="font-xs text-white-50">Trade skills with a peer</span>
+              </div>
+            </button>
+            <button
+              class="btn btn-white-hover d-flex align-items-center gap-3 p-3 text-start rounded-4 text-white border border-white-20"
+              (click)="onUploadResource()">
+              <span class="fs-4"><i class="fa-solid fa-book-open text-success"></i></span>
+              <div>
+                <h6 class="fw-bold mb-0">Upload Resource</h6>
+                <span class="font-xs text-white-50">Share articles/guides/docs</span>
+              </div>
+            </button>
+            <button
+              class="btn btn-white-hover d-flex align-items-center gap-3 p-3 text-start rounded-4 text-white border border-white-20"
+              (click)="onSendMessage()">
+              <span class="fs-4"><i class="fa-solid fa-comment text-primary"></i></span>
+              <div>
+                <h6 class="fw-bold mb-0">Send Message</h6>
+                <span class="font-xs text-white-50">Contact active participants</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Leaderboard  -->
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-trophy text-warning"></i> Top Performers Leaderboard
+          </h4>
+          <div class="d-flex flex-column gap-3">
+            @for (user of leaderboardUsers; track user.rank) {
+            <div
+              class="d-flex align-items-center justify-content-between p-2 rounded-3 border border-light-subtle bg-light-subtle">
+              <div class="d-flex align-items-center gap-3">
+                <span class="fw-bold text-secondary rank-badge">{{ user.rank }}</span>
+                <div>
+                  <p class="mb-0 fw-semibold text-dark small">{{ user.name }}</p>
+                  <span class="badge bg-light text-muted font-xs border">Badge Holder</span>
+                </div>
+              </div>
+              <span class="fw-bold text-primary">{{ user.points }} pts</span>
+            </div>
+            }
+          </div>
+        </div>
+
+        <!-- Live Notifications Panel -->
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-bell text-warning"></i> Recent Notifications Feed
+          </h4>
+          <div class="d-flex flex-column gap-3 max-h-400 overflow-y-auto">
+            @for (n of notifications; track n.id) {
+            <div class="p-3 rounded-4 border" [class.border-primary-subtle]="n.isNew"
+              [class.bg-primary-subtle-10]="n.isNew" [class.border-light-subtle]="!n.isNew">
+              <div class="d-flex justify-content-between align-items-start mb-1">
+                <span class="badge" [class.bg-primary]="n.type==='request'" [class.bg-success]="n.type==='session'"
+                  [class.bg-warning]="n.type==='coin'" [class.bg-secondary]="n.type==='default'">
+                  {{ n.type }}
+                </span>
+                <span class="text-muted font-xs">{{ n.time }}</span>
+              </div>
+              <p class="mb-0 text-dark small" [class.fw-semibold]="n.isNew">{{ n.text }}</p>
+            </div>
+            }
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Buy Coins Modal  -->
+<div class="modal-overlay" *ngIf="isBuyModalOpen">
+  <div class="modal-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h5 class="fw-bold mb-0 text-white"><i class="fa-solid fa-credit-card me-2 text-warning"></i> Secure Checkout</h5>
+      <button class="btn btn-sm btn-link text-secondary text-decoration-none" (click)="closeBuyModal()">
+        <i class="fa-solid fa-times fs-5"></i>
+      </button>
+    </div>
+
+    <div class="mb-4">
+      <div
+        class="d-flex justify-content-between align-items-center bg-dark-opacity p-3 rounded-3 mb-3 border border-secondary-subtle">
+        <span class="text-secondary">Selected Package</span>
+        <span class="fw-bold text-warning fs-5">{{ selectedPackageCoins }} Coins</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center px-2">
+        <span class="text-white fs-5">Total to Pay</span>
+        <span class="fw-bold text-white fs-4">Rs. {{ selectedPackagePrice | number:'1.2-2' }}</span>
+      </div>
+    </div>
+
+    <hr class="border-secondary mb-4">
+
+    <!-- Mock Credit Card Form -->
+    <form (ngSubmit)="processPayment()" autocomplete="off">
+      <div class="mb-3">
+        <label class="form-label text-secondary font-sm">Cardholder Name</label>
+        <input type="text" name="mock_name_123" autocomplete="new-password" class="form-control" placeholder="John Doe"
+          required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label text-secondary font-sm">Card Number</label>
+        <div class="input-group">
+          <span class="input-group-text bg-dark-opacity border-secondary-subtle text-secondary"><i
+              class="fa-brands fa-cc-visa"></i></span>
+          <input type="text" name="mock_cc_123" autocomplete="new-password" class="form-control"
+            placeholder="4111 1111 1111 1111" maxlength="19" required>
+        </div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6">
+          <label class="form-label text-secondary font-sm">Expiry Date</label>
+          <input type="text" name="mock_exp_123" autocomplete="new-password" class="form-control" placeholder="MM/YY"
+            maxlength="5" required>
+        </div>
+        <div class="col-6">
+          <label class="form-label text-secondary font-sm">CVV</label>
+          <input type="password" name="mock_cvv_123" autocomplete="new-password" class="form-control" placeholder="123"
+            maxlength="3" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-warning w-100 rounded-pill fw-bold text-dark p-2"
+        [disabled]="isProcessingPayment">
+        <span *ngIf="!isProcessingPayment">Pay Rs. {{ selectedPackagePrice | number:'1.2-2' }}</span>
+        <span *ngIf="isProcessingPayment"><i class="fa-solid fa-spinner fa-spin me-2"></i> Processing...</span>
+      </button>
+    </form>
+  </div>
+</div>

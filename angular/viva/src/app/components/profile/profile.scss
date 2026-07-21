@@ -1,0 +1,466 @@
+/* ==========================================================================
+   MODERN RESPONSIVE PROFILE OVERHAUL SCSS (MATCHING DASHBOARD & LANDING)
+   ========================================================================== */
+
+// Color Variables (Matching Dashboard & Landing Page)
+$bg-dark: #0f0c1b;
+$bg-card: rgba(22, 18, 43, 0.7);
+$border-glass: rgba(255, 255, 255, 0.08);
+$accent-neon-purple: #9d4edd;
+$accent-neon-blue: #00f2fe;
+$text-primary: #f8f9fa;
+$text-secondary: #a9abb3;
+$gradient-primary: linear-gradient(135deg, $accent-neon-blue 0%, $accent-neon-purple 100%);
+$font-family: 'Inter', sans-serif;
+
+.dashboard-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: $bg-dark;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(157, 78, 221, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.08) 0%, transparent 40%);
+  background-attachment: fixed;
+  color: $text-primary;
+  font-family: $font-family;
+
+  /* Global bootstrap overrides */
+  h1, h2, h3, h4, h5, h6 {
+    color: $text-primary !important;
+  }
+
+  .text-dark {
+    color: $text-primary !important;
+  }
+
+  .text-muted, .text-white-50, .text-secondary {
+    color: $text-secondary !important;
+  }
+
+  .bg-light, .bg-light-subtle {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+  }
+
+  .border-light-subtle, .border-secondary-subtle {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  .btn-light {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: $text-primary !important;
+    
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      border-color: rgba(255, 255, 255, 0.15) !important;
+      color: #ffffff !important;
+    }
+  }
+
+  .btn-primary {
+    background: $gradient-primary !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(157, 78, 221, 0.5) !important;
+    }
+  }
+
+  .btn-outline-primary {
+    border-color: $accent-neon-blue !important;
+    color: $accent-neon-blue !important;
+    background: transparent !important;
+    transition: all 0.2s ease !important;
+
+    &:hover {
+      background: $gradient-primary !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3) !important;
+    }
+  }
+
+  .progress {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+  }
+}
+
+/* LEFT SIDEBAR STYLING */
+.sidebar-panel {
+  width: 280px;
+  background-color: rgba(15, 12, 27, 0.85);
+  border-right: 1px solid $border-glass;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  color: $text-primary;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+
+  &.collapsed {
+    width: 80px;
+
+    .logo-text, .nav-text, .sidebar-footer span {
+      display: none !important;
+    }
+
+    .nav-link-btn {
+      justify-content: center;
+      padding: 12px 0;
+    }
+  }
+
+  @media (max-width: 991px) {
+    position: fixed;
+    z-index: 1000;
+    height: 100vh;
+
+    &:not(.collapsed) {
+      width: 280px;
+    }
+    &.collapsed {
+      width: 0;
+      overflow: hidden;
+    }
+  }
+}
+
+.logo-area {
+  .logo-icon {
+    font-size: 1.5rem;
+  }
+  .logo-text {
+    letter-spacing: -0.5px;
+  }
+}
+
+.nav-link-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: $text-secondary;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  text-align: left;
+
+  &:hover {
+    background-color: rgba(157, 78, 221, 0.15);
+    color: #ffffff;
+  }
+
+  &.active {
+    background: $gradient-primary;
+    color: white;
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.4);
+  }
+}
+
+.nav-icon {
+  font-size: 1.15rem;
+  width: 20px;
+  text-align: center;
+}
+
+/* RIGHT CONTENT PANEL */
+.profile-content-panel {
+  flex-grow: 1;
+  padding: 24px;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* TOP NAVBAR STYLING */
+.top-navbar {
+  position: relative;
+  z-index: 1010;
+  background: $bg-card !important;
+  border: 1px solid $border-glass !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) !important;
+}
+
+.top-search-bar {
+  width: 300px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid $border-glass;
+  border-radius: 20px;
+  padding: 2px 12px;
+
+  input {
+    background: transparent;
+    color: #ffffff;
+    font-size: 0.88rem;
+    &:focus {
+      background: transparent;
+      box-shadow: none;
+      color: #ffffff;
+    }
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.35);
+    }
+  }
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-color: $border-glass !important;
+}
+
+/* DROPDOWN CUSTOM POSITIONING */
+.dropdown-menu-custom {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  display: none;
+  min-width: 240px;
+  background: rgba(22, 18, 43, 0.95);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid $border-glass;
+  color: $text-primary;
+  margin-top: 8px;
+  transform-origin: top right;
+  animation: growDown 200ms ease-in-out forwards;
+
+  &.show {
+    display: block;
+  }
+
+  .dropdown-item {
+    color: $text-secondary;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background-color: rgba(157, 78, 221, 0.15);
+      color: #ffffff;
+    }
+  }
+
+  .dropdown-divider {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+@keyframes growDown {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* CARDS STYLING OVERHAUL */
+.card {
+  background: $bg-card;
+  border: 1px solid $border-glass;
+  color: $text-primary;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+/* PROFILE SPECIFIC OVERRIDES */
+
+/* Cover & Avatar Header Card */
+.header-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-image-container {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  background-color: rgba(157, 78, 221, 0.2);
+  border-bottom: 1px solid $border-glass;
+}
+
+.profile-avatar-wrapper {
+  left: 24px;
+  top: -55px;
+}
+
+.avatar-lg {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-color: rgba(22, 18, 43, 0.95) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+.profile-header-details {
+  h2 {
+    color: #ffffff !important;
+  }
+}
+
+.bio-text {
+  max-width: 800px;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Info Item Boxes (Glassmorphic) */
+.info-item-box {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: $text-primary !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  .info-value {
+    color: #ffffff !important;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(157, 78, 221, 0.3) !important;
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.15) !important;
+  }
+}
+
+/* Peer Skills Lists */
+.bg-light.border {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  color: $text-primary !important;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border-color: rgba(157, 78, 221, 0.2) !important;
+  }
+}
+
+/* Star Ratings & Reviews */
+.display-3 {
+  color: #ffffff !important;
+}
+
+.review-item {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  transition: transform 0.2s ease;
+
+  h6 {
+    color: #ffffff !important;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    background: rgba(255, 255, 255, 0.04) !important;
+  }
+}
+
+/* Badges */
+.badge-icon-box {
+  background: rgba(255, 255, 255, 0.04) !important;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+}
+
+/* Quick Actions (Dashboard Gradient Style) */
+.bg-gradient-action {
+  background: rgba(22, 18, 43, 0.8) !important;
+  border: 1px solid $border-glass;
+}
+
+.btn-quick-action {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: $text-primary !important;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(157, 78, 221, 0.15) !important;
+    border-color: rgba(157, 78, 221, 0.3) !important;
+    transform: translateX(4px);
+  }
+}
+
+/* Recent Activity list box */
+.icon-box-sm {
+  background: rgba(255, 255, 255, 0.04) !important;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+}
+
+/* Sub-badges */
+.badge {
+  &.bg-success-subtle {
+    background-color: rgba(74, 222, 128, 0.15) !important;
+    color: #4ade80 !important;
+  }
+  &.bg-warning-subtle {
+    background-color: rgba(251, 146, 60, 0.15) !important;
+    color: #fb923c !important;
+  }
+}
+
+/* Small Layout Helpers */
+.font-xs { font-size: 0.78rem !important; }
+.font-sm { font-size: 0.88rem !important; }
+.small-time { font-size: 0.72rem; color: $text-secondary; }
+.max-h-300 { max-height: 300px; }
+.max-h-400 { max-height: 400px; }
+.overflow-y-auto { overflow-y: auto; }
+
+/* ===== Edit Profile Modal ===== */
+.edit-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1150;
+}
+
+.edit-modal-content {
+  background: rgba(22, 18, 43, 0.95) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: $text-primary !important;
+  width: 100%;
+  max-width: 500px;
+  animation: modalFadeIn 250ms ease-out forwards;
+
+  h3 {
+    color: #ffffff !important;
+  }
+
+  .form-control {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+
+    &:focus {
+      border-color: $accent-neon-blue !important;
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.2) !important;
+    }
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,491 @@
+<div class="settings-wrapper" (click)="closeDropdowns()">
+  <!-- Left Sidebar Menu -->
+  <aside class="sidebar-panel" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header d-flex align-items-center justify-content-between px-3 py-4">
+      <div class="logo-area d-flex align-items-center gap-2">
+        <span class="logo-icon"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></span>
+        <span class="logo-text fw-bold text-white fs-5" *ngIf="!isSidebarCollapsed">Intellect<span class="text-neon-purple" style="color: #9d4edd;">X</span></span>
+      </div>
+      <button class="btn btn-sm text-white-50 border-0 d-md-none" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav flex-grow-1 px-2">
+      <ul class="nav flex-column gap-1 list-unstyled">
+        <li>
+          <button class="nav-link-btn" (click)="setTab('dashboard')">
+            <i class="fa-solid fa-chart-line nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('profile')">
+            <i class="fa-solid fa-user nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">My Profile</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('skills')">
+            <i class="fa-solid fa-lightbulb nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skills Registry</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('proposals')">
+            <i class="fa-solid fa-envelope-open-text nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skill Requests</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('sessions')">
+            <i class="fa-solid fa-handshake nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Exchange Sessions</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/resources" routerLinkActive="active">
+            <i class="fa-solid fa-book-open nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Knowledge Resources</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/messages" routerLinkActive="active">
+            <i class="fa-solid fa-comment nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Messages</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn position-relative" routerLink="/dashboard/notifications" routerLinkActive="active">
+            <i class="fa-solid fa-bell nav-icon"></i>
+            <span class="position-absolute top-50 start-0 translate-middle badge rounded-pill bg-danger border border-light" style="font-size: 0.6rem; margin-left: 28px; margin-top: -8px;" *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Notifications</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard" [queryParams]="{tab: 'buy-coins'}">
+            <i class="fa-solid fa-coins nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Earn/Buy Coins</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('points')">
+            <i class="fa-solid fa-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Points & Badges</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('leaderboard')">
+            <i class="fa-solid fa-ranking-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Leaderboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn active" (click)="setTab('settings')">
+            <i class="fa-solid fa-gears nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Settings</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top border-secondary-subtle">
+      <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 rounded-3" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span *ngIf="!isSidebarCollapsed">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Main Content Panel -->
+  <main class="main-content-panel">
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar d-flex align-items-center justify-content-between px-4 py-3 bg-white shadow-xs rounded-4 mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <!-- Sidebar toggler for desktop/mobile -->
+        <button class="btn btn-light rounded-circle p-2 sidebar-toggler" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        
+        <!-- Search bar -->
+        <div class="input-group top-search-bar d-none d-md-flex" style="width: 300px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 2px 12px;">
+          <span class="input-group-text border-0 bg-transparent text-secondary"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input
+            type="text"
+            class="form-control border-0 bg-transparent ps-0"
+            style="color: white; box-shadow: none;"
+            placeholder="Search skills, sessions, articles..."
+            [(ngModel)]="searchQuery"
+          />
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <!-- Notifications Menu -->
+        <div class="position-relative notification-dropdown">
+          <button class="btn btn-light rounded-circle p-2 position-relative" (click)="toggleNotifications($event)">
+            <i class="fa-solid fa-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+          </button>
+
+          <!-- Notifications Dropdown List -->
+          <div class="dropdown-menu-custom shadow p-3 rounded-4" [class.show]="isNotificationsOpen" (click)="$event.stopPropagation()">
+            <h6 class="fw-bold mb-3 border-bottom pb-2">Notifications</h6>
+            <div class="d-flex flex-column gap-2 max-h-300 overflow-y-auto">
+              @for (n of notifications; track n.id) {
+                <div class="notification-item p-2 rounded-3" [class.bg-light]="n.isNew">
+                  <p class="small mb-1 text-dark" [class.fw-bold]="n.isNew">{{ n.text }}</p>
+                  <span class="text-muted small-time">{{ n.time }}</span>
+                </div>
+              } @empty {
+                <div class="text-center text-muted py-3 small">No notifications</div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- User profile details & dropdown -->
+        <div class="position-relative user-dropdown">
+          <button class="btn btn-light d-flex align-items-center gap-2 rounded-pill px-3 py-1.5" (click)="toggleProfileDropdown($event)">
+            <img [src]="currentUser.profilePic || 'assets/default-avatar.svg'" (error)="$any($event.target).src = 'assets/default-avatar.svg'" alt="Profile" class="avatar rounded-circle border" style="width: 48px; height: 48px; object-fit: cover;" />
+            <span class="fw-semibold text-dark fs-6 d-none d-sm-inline">{{ currentUser.username }}</span>
+            <i class="fa-solid fa-chevron-down text-secondary font-xs"></i>
+          </button>
+
+          <!-- User dropdown list -->
+          <ul class="dropdown-menu-custom shadow rounded-4 p-2" [class.show]="isProfileDropdownOpen">
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setTab('profile')">
+                <i class="fa-solid fa-user"></i> My Profile
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setTab('settings')">
+                <i class="fa-solid fa-gear"></i> Settings
+              </button>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button class="dropdown-item text-danger py-2 px-3 rounded-3" (click)="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Header Banner -->
+    <div class="card border-0 rounded-4 shadow-sm bg-gradient-action text-white p-4 mb-4 banner-card">
+      <div class="d-flex align-items-center gap-3">
+        <span class="fs-1"><i class="fa-solid fa-gear"></i></span>
+        <div>
+          <h2 class="fw-bold mb-1">System Preferences & Settings</h2>
+          <p class="mb-0 text-white-50">Configure your profile, adjust security credentials, specify trading rules, and manage privacy settings.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid Content -->
+    <div class="row g-4">
+      
+      <!-- COLUMN 1: Account & Profile Features -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 settings-section-card">
+          <h4 class="fw-bold mb-3 d-flex align-items-center gap-2 section-title">
+            <span><i class="fa-solid fa-user"></i></span> Account & Profile
+          </h4>
+          <p class="text-secondary small mb-4">Manage your display credentials, avatar layout, and active academic year details.</p>
+
+          <!-- Profile Pic Cropper Uploader UI -->
+          <div class="avatar-uploader-section d-flex align-items-center gap-4 mb-4 p-3 rounded-4 border bg-dark-opacity">
+            <div class="avatar-container position-relative">
+              <img [src]="currentUser.profilePic || 'assets/default-avatar.svg'" (error)="$any($event.target).src = 'assets/default-avatar.svg'" alt="Avatar" class="avatar-preview rounded-circle border border-4 border-primary shadow" />
+              <label for="profileUpload" class="upload-badge-btn rounded-circle d-flex align-items-center justify-content-center shadow" title="Upload new photo">
+                <i class="fa-solid fa-camera"></i>
+              </label>
+              <input type="file" id="profileUpload" (change)="onFileSelected($event)" accept="image/*" class="d-none" />
+            </div>
+            <div>
+              <h6 class="fw-bold text-white mb-1">Display Avatar</h6>
+              <p class="text-secondary font-xs mb-2">Upload a 1:1 image. Recommended size: 300x300 pixels (JPEG/PNG).</p>
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" (click)="fileInputTrigger.click()">Change Photo</button>
+              <input type="file" #fileInputTrigger (change)="onFileSelected($event)" accept="image/*" class="d-none" />
+            </div>
+          </div>
+
+          <!-- Profile Fields Form -->
+          <div class="d-flex flex-column gap-3">
+            <div>
+              <label class="form-label text-secondary small fw-semibold">Username</label>
+              <div class="input-group">
+                <span class="input-group-text border-0 bg-transparent text-secondary"><i class="fa-solid fa-lock"></i></span>
+                <input type="text" [value]="currentUser.username" disabled readonly class="form-control text-white-50" />
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label text-secondary small fw-semibold">University Email Address (Locked)</label>
+              <div class="input-group">
+                <span class="input-group-text border-0 bg-transparent text-secondary"><i class="fa-solid fa-lock"></i></span>
+                <input type="email" [value]="currentUser.email" disabled readonly class="form-control text-white-50" />
+              </div>
+              <span class="font-xs text-muted mt-1 d-block"><i class="fa-solid fa-circle-info me-1"></i> University email is locked to ensure peer verification.</span>
+            </div>
+
+            <div class="row">
+              <div class="col-6">
+                <label class="form-label text-secondary small fw-semibold">Academic Year</label>
+                <select class="form-select text-white border-secondary bg-transparent rounded-3" [(ngModel)]="selectedAcademicYear" (change)="saveLocalSettings()">
+                  <option value="Year 1" class="bg-dark">Year 1</option>
+                  <option value="Year 2" class="bg-dark">Year 2</option>
+                  <option value="Year 3" class="bg-dark">Year 3</option>
+                  <option value="Year 4" class="bg-dark">Year 4</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label class="form-label text-secondary small fw-semibold">Semester</label>
+                <select class="form-select text-white border-secondary bg-transparent rounded-3" [(ngModel)]="selectedSemester" (change)="saveLocalSettings()">
+                  <option value="Semester 1" class="bg-dark">Semester 1</option>
+                  <option value="Semester 2" class="bg-dark">Semester 2</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label text-secondary small fw-semibold">Expertise & Skills Bio</label>
+              <textarea 
+                class="form-control text-white border-secondary bg-transparent rounded-3" 
+                rows="4" 
+                placeholder="Write a brief intro about your skills, expertise, and what you are looking to learn..." 
+                [(ngModel)]="currentUser.bio"
+              ></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary w-100 rounded-3 mt-2 fw-semibold" (click)="updateProfileDetails()">
+              Save Profile Preferences
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 2: Security & Trust -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 settings-section-card">
+          <h4 class="fw-bold mb-3 d-flex align-items-center gap-2 section-title">
+            <span><i class="fa-solid fa-shield-halved"></i></span> Security & Credentials
+          </h4>
+          <p class="text-secondary small mb-4">Ensure your account integrity, update passcodes, and control auth checks.</p>
+
+          <!-- Password change form -->
+          <div class="d-flex flex-column gap-3 mb-4">
+            <h6 class="fw-bold text-white mb-0 border-bottom pb-2">Change Password</h6>
+            
+            <div>
+              <label class="form-label text-secondary small fw-semibold">Current Password</label>
+              <input type="password" class="form-control text-white border-secondary bg-transparent rounded-3" [(ngModel)]="currentPassword" />
+            </div>
+
+            <div>
+              <label class="form-label text-secondary small fw-semibold">New Password</label>
+              <input type="password" class="form-control text-white border-secondary bg-transparent rounded-3" [(ngModel)]="newPassword" (input)="checkPasswordStrength()" />
+              <div *ngIf="passwordStrengthMessage" class="font-xs mt-1 fw-medium" [class]="passwordStrengthClass">
+                {{ passwordStrengthMessage }}
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label text-secondary small fw-semibold">Confirm New Password</label>
+              <input type="password" class="form-control text-white border-secondary bg-transparent rounded-3" [(ngModel)]="confirmPassword" />
+            </div>
+
+            <button type="button" class="btn btn-outline-warning rounded-3 fw-semibold" (click)="updatePassword()">
+              Update Password
+            </button>
+          </div>
+
+          <!-- Two-Factor Authentication Toggle -->
+          <div class="p-3 border rounded-4 bg-dark-opacity mb-4 d-flex justify-content-between align-items-center">
+            <div class="pe-3">
+              <h6 class="fw-bold text-white mb-1">Two-Factor Authentication (2FA)</h6>
+              <p class="text-secondary font-xs mb-0">Secure logins with email OTP checks before entering portal access.</p>
+            </div>
+            <div class="form-check form-switch fs-5">
+              <input class="form-check-input custom-switch" type="checkbox" [(ngModel)]="is2faEnabled" (change)="saveLocalSettings()">
+            </div>
+          </div>
+
+          <!-- Active Session Tracker -->
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+              <h6 class="fw-bold text-white mb-0">Active Device Logins</h6>
+              <button type="button" class="btn btn-link btn-sm text-decoration-none font-xs text-danger" (click)="revokeOtherSessions()">
+                Log out other devices
+              </button>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+              @for (session of activeSessions; track session.ip) {
+                <div class="d-flex align-items-center justify-content-between p-2.5 rounded-3 border bg-dark-opacity">
+                  <div class="d-flex align-items-center gap-3">
+                    <span class="fs-4 text-primary"><i class="fa-solid" [class]="session.icon"></i></span>
+                    <div>
+                      <span class="fw-bold text-white font-sm d-block">{{ session.device }}</span>
+                      <span class="font-xs text-muted">{{ session.ip }} • {{ session.location }}</span>
+                    </div>
+                  </div>
+                  <span class="badge" [class.bg-success]="session.isCurrent" [class.bg-secondary]="!session.isCurrent">
+                    {{ session.lastActive }}
+                  </span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 3: Skill Exchange & Coin Preferences -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 settings-section-card">
+          <h4 class="fw-bold mb-3 d-flex align-items-center gap-2 section-title">
+            <span><i class="fa-solid fa-coins"></i></span> Peer Trading Settings
+          </h4>
+          <p class="text-secondary small mb-4">Set up default session coin fees and specify learn/teach availability flags.</p>
+
+          <div class="d-flex flex-column gap-4">
+            <!-- Hourly Coin Rate Configurator -->
+            <div>
+              <label class="form-label text-secondary small fw-semibold d-flex justify-content-between">
+                <span>Default Hourly Coin Rate</span>
+                <span class="text-primary fw-bold">{{ hourlyCoinRate | number:'1.1-1' }} coins/hour</span>
+              </label>
+              <div class="d-flex align-items-center gap-3">
+                <input type="range" class="form-range flex-grow-1" min="1" max="10" step="0.5" [(ngModel)]="hourlyCoinRate" (change)="saveLocalSettings()" />
+                <span class="badge bg-primary-subtle text-primary p-2 fs-6 rounded-3" style="min-width: 60px; text-align: center;">
+                  {{ hourlyCoinRate }} <i class="fa-solid fa-coins"></i>
+                </span>
+              </div>
+              <span class="font-xs text-muted mt-1 d-block">Hourly rate charged by default when you act as a mentor/teacher.</span>
+            </div>
+
+            <!-- Availability Toggle Switch -->
+            <div class="p-3 border rounded-4 bg-dark-opacity d-flex justify-content-between align-items-center">
+              <div class="pe-3">
+                <h6 class="fw-bold text-white mb-1">Available for Learning Sessions</h6>
+                <p class="text-secondary font-xs mb-0">Toggle to pause new exchange requests from other peers (e.g. during exams).</p>
+              </div>
+              <div class="form-check form-switch fs-5">
+                <input class="form-check-input custom-switch" type="checkbox" [(ngModel)]="isAvailableForLearning" (change)="saveLocalSettings()">
+              </div>
+            </div>
+
+            <!-- Preferred Learning Mode -->
+            <div>
+              <label class="form-label text-secondary small fw-semibold mb-2">Preferred Learning Mode</label>
+              <div class="d-flex gap-3 justify-content-between align-items-center">
+                <div class="form-check flex-grow-1 p-3 border rounded-3 bg-dark-opacity cursor-pointer d-flex align-items-center gap-2" [class.border-primary]="preferredLearningMode === 'Online'">
+                  <input class="form-check-input" type="radio" name="learningMode" id="modeOnline" value="Online" [(ngModel)]="preferredLearningMode" (change)="saveLocalSettings()">
+                  <label class="form-check-label text-white fw-bold font-sm" for="modeOnline"><i class="fa-solid fa-laptop me-1"></i> Online</label>
+                </div>
+                <div class="form-check flex-grow-1 p-3 border rounded-3 bg-dark-opacity cursor-pointer d-flex align-items-center gap-2" [class.border-primary]="preferredLearningMode === 'Physical'">
+                  <input class="form-check-input" type="radio" name="learningMode" id="modePhysical" value="Physical" [(ngModel)]="preferredLearningMode" (change)="saveLocalSettings()">
+                  <label class="form-check-label text-white fw-bold font-sm" for="modePhysical"><i class="fa-solid fa-building-columns me-1"></i> Physical</label>
+                </div>
+                <div class="form-check flex-grow-1 p-3 border rounded-3 bg-dark-opacity cursor-pointer d-flex align-items-center gap-2" [class.border-primary]="preferredLearningMode === 'Hybrid'">
+                  <input class="form-check-input" type="radio" name="learningMode" id="modeHybrid" value="Hybrid" [(ngModel)]="preferredLearningMode" (change)="saveLocalSettings()">
+                  <label class="form-check-label text-white fw-bold font-sm" for="modeHybrid"><i class="fa-solid fa-link me-1"></i> Hybrid</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMN 4: Privacy & Danger Zone -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 settings-section-card">
+          <h4 class="fw-bold mb-3 d-flex align-items-center gap-2 section-title">
+            <span><i class="fa-solid fa-lock"></i></span> Privacy & System Control
+          </h4>
+          <p class="text-secondary small mb-4">Set in-app alert flags, leaderboard display limits, and account control settings.</p>
+
+          <div class="d-flex flex-column gap-3 mb-4">
+            <h6 class="fw-bold text-white mb-1 border-bottom pb-2">In-App Notification Toggles</h6>
+            
+            <div class="form-check d-flex justify-content-between align-items-center bg-dark-opacity p-2.5 rounded-3 border">
+              <label class="form-check-label text-white small" for="notifyRequests">
+                <i class="fa-solid fa-bell"></i> Alert me on new swap requests
+              </label>
+              <input class="form-check-input" type="checkbox" id="notifyRequests" [(ngModel)]="notifyNewRequests" (change)="saveLocalSettings()">
+            </div>
+
+            <div class="form-check d-flex justify-content-between align-items-center bg-dark-opacity p-2.5 rounded-3 border">
+              <label class="form-check-label text-white small" for="notifyMessages">
+                <i class="fa-solid fa-comment"></i> Alert me on new inbox messages
+              </label>
+              <input class="form-check-input" type="checkbox" id="notifyMessages" [(ngModel)]="notifyNewMessages" (change)="saveLocalSettings()">
+            </div>
+
+            <div class="form-check d-flex justify-content-between align-items-center bg-dark-opacity p-2.5 rounded-3 border">
+              <label class="form-check-label text-white small" for="notifyCoins">
+                <i class="fa-solid fa-coins"></i> Play alert sounds on coins earned / received
+              </label>
+              <input class="form-check-input" type="checkbox" id="notifyCoins" [(ngModel)]="notifyCoinsReceived" (change)="saveLocalSettings()">
+            </div>
+          </div>
+
+          <div class="d-flex flex-column gap-3 mb-4">
+            <h6 class="fw-bold text-white mb-1 border-bottom pb-2">Leaderboard Privacy Settings</h6>
+            <div class="form-check d-flex justify-content-between align-items-center bg-dark-opacity p-2.5 rounded-3 border">
+              <label class="form-check-label text-white small" for="leaderboardPrivacy">
+                <i class="fa-solid fa-eye-slash me-1"></i> Hide my profile on public rankings/leaderboard
+              </label>
+              <input class="form-check-input" type="checkbox" id="leaderboardPrivacy" [(ngModel)]="hideOnLeaderboard" (change)="saveLocalSettings()">
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="p-3 border border-danger-subtle rounded-4 bg-danger-opacity">
+            <h6 class="fw-bold text-danger mb-2 d-flex align-items-center gap-1">
+              <span><i class="fa-solid fa-triangle-exclamation"></i></span> Account Danger Zone
+            </h6>
+            <p class="font-xs text-secondary-subtle mb-3">Irreversible actions regarding account suspension or deletion.</p>
+            
+            <div class="d-flex gap-3 justify-content-between">
+              <button type="button" class="btn btn-outline-danger btn-sm flex-grow-1 rounded-3" (click)="deactivateAccount()">
+                Deactivate Account
+              </button>
+              <button type="button" class="btn btn-danger btn-sm flex-grow-1 rounded-3" (click)="deleteAccount()">
+                Delete Account
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- CANVAS CROPPER MODAL -->
+<div class="cropper-modal-backdrop" *ngIf="showCropperModal" (click)="cancelCrop()">
+  <div class="cropper-modal-card p-4 rounded-4 shadow" (click)="$event.stopPropagation()">
+    <h5 class="fw-bold text-white mb-2">Crop Profile Photo</h5>
+    <p class="text-secondary small mb-4">Draw and center your profile. Click Confirm to update your avatar.</p>
+    
+    <div class="cropper-image-wrapper mb-4 d-flex align-items-center justify-content-center border rounded-3 overflow-hidden bg-black position-relative" style="height: 250px;">
+      <!-- Crop circle overlay guide -->
+      <div class="crop-circle-overlay rounded-circle border border-primary position-absolute"></div>
+      <img [src]="imageToCropUrl" alt="Source" class="source-crop-image" />
+    </div>
+
+    <div class="d-flex gap-3 justify-content-end">
+      <button type="button" class="btn btn-light rounded-pill px-4" (click)="cancelCrop()">Cancel</button>
+      <button type="button" class="btn btn-primary rounded-pill px-4" (click)="confirmCenterCrop()">Crop &amp; Save</button>
+    </div>
+  </div>
+</div>

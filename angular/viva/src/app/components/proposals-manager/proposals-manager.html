@@ -1,0 +1,249 @@
+<div class="proposals-wrapper" (click)="closeDropdowns()">
+  <!-- Left Sidebar Menu -->
+  <aside class="sidebar-panel" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header d-flex align-items-center justify-content-between px-3 py-4">
+      <div class="logo-area d-flex align-items-center gap-2">
+        <span class="logo-icon"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></span>
+        <span class="logo-text fw-bold text-white fs-5" *ngIf="!isSidebarCollapsed">Intellect<span class="text-neon-purple" style="color: #9d4edd;">X</span></span>
+      </div>
+      <button class="btn btn-sm text-white-50 border-0 d-md-none" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav flex-grow-1 px-2">
+      <ul class="nav flex-column gap-1 list-unstyled">
+        <li>
+          <button class="nav-link-btn" (click)="setTab('dashboard')">
+            <i class="fa-solid fa-chart-line nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('profile')">
+            <i class="fa-solid fa-user nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">My Profile</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('skills')">
+            <i class="fa-solid fa-lightbulb nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skills Registry</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn active" (click)="setTab('proposals')">
+            <i class="fa-solid fa-envelope-open-text nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skill Requests</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('sessions')">
+            <i class="fa-solid fa-handshake nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Exchange Sessions</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/resources" routerLinkActive="active">
+            <i class="fa-solid fa-book-open nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Knowledge Resources</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/messages" routerLinkActive="active">
+            <i class="fa-solid fa-comment nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Messages</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn position-relative" routerLink="/dashboard/notifications" routerLinkActive="active">
+            <i class="fa-solid fa-bell nav-icon"></i>
+            <span class="position-absolute top-50 start-0 translate-middle badge rounded-pill bg-danger border border-light" style="font-size: 0.6rem; margin-left: 28px; margin-top: -8px;" *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Notifications</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard" [queryParams]="{tab: 'buy-coins'}">
+            <i class="fa-solid fa-coins nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Earn/Buy Coins</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('points')">
+            <i class="fa-solid fa-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Points &amp; Badges</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('leaderboard')">
+            <i class="fa-solid fa-ranking-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Leaderboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('settings')">
+            <i class="fa-solid fa-gears nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Settings</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top border-secondary-subtle">
+      <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 rounded-3" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span *ngIf="!isSidebarCollapsed">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Main Content Panel -->
+  <main class="main-content-panel">
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar d-flex align-items-center justify-content-between px-4 py-3 bg-white shadow-xs rounded-4 mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <!-- Sidebar toggler for desktop/mobile -->
+        <button class="btn btn-light rounded-circle p-2 sidebar-toggler" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        
+        <!-- Search bar -->
+        <div class="input-group top-search-bar d-none d-md-flex" style="width: 300px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 2px 12px;">
+          <span class="input-group-text border-0 bg-transparent text-secondary"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input
+            type="text"
+            class="form-control border-0 bg-transparent ps-0"
+            style="color: white; box-shadow: none;"
+            placeholder="Search skills, sessions, articles..."
+            [(ngModel)]="searchQuery"
+          />
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <!-- Notifications Menu -->
+        <div class="position-relative notification-dropdown">
+          <button class="btn btn-light rounded-circle p-2 position-relative" (click)="toggleNotifications($event)">
+            <i class="fa-solid fa-bell text-secondary fs-6"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+          </button>
+
+          <!-- Notifications Dropdown List -->
+          <div class="dropdown-menu-custom shadow p-3 rounded-4" [class.show]="isNotificationsOpen" (click)="$event.stopPropagation()">
+            <h6 class="fw-bold mb-3 border-bottom pb-2">Notifications</h6>
+            <div class="d-flex flex-column gap-2 max-h-300 overflow-y-auto">
+              @for (n of notifications; track n.id) {
+                <div class="notification-item p-2 rounded-3" [class.bg-light]="n.isNew">
+                  <p class="small mb-1 text-dark" [class.fw-bold]="n.isNew">{{ n.text }}</p>
+                  <span class="text-muted small-time">{{ n.time }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- User profile details & dropdown -->
+        <div class="position-relative user-dropdown">
+          <button class="btn btn-light d-flex align-items-center gap-2 rounded-pill px-3 py-1.5" (click)="toggleProfileDropdown($event)">
+            <img [src]="currentUser.profilePic || 'assets/default-avatar.svg'" (error)="$any($event.target).src = 'assets/default-avatar.svg'" alt="Profile" class="avatar rounded-circle border" style="width: 48px; height: 48px; object-fit: cover;" />
+            <span class="fw-semibold text-dark fs-6 d-none d-sm-inline">{{ currentUser.username }}</span>
+            <i class="fa-solid fa-chevron-down text-secondary font-xs"></i>
+          </button>
+
+          <!-- User dropdown list -->
+          <ul class="dropdown-menu-custom shadow rounded-4 p-2" [class.show]="isProfileDropdownOpen">
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setTab('profile')">
+                <i class="fa-solid fa-user me-2 text-primary"></i> My Profile
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setTab('settings')">
+                <i class="fa-solid fa-gear me-2 text-secondary"></i> Settings
+              </button>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button class="dropdown-item text-danger py-2 px-3 rounded-3" (click)="logout()">
+                <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Header Banner -->
+    <div class="card border-0 rounded-4 shadow-sm bg-gradient-action text-white p-4 mb-4 banner-card">
+      <div class="d-flex align-items-center gap-3">
+        <span class="fs-1"><i class="fa-solid fa-envelope-open-text text-warning"></i></span>
+        <div>
+          <h2 class="fw-bold mb-1">Barter &amp; Contract Manager</h2>
+          <p class="mb-0 text-white-50">Manage your received requests and active contracts here.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Details Grid -->
+    <div class="row g-4">
+      <!-- Received Requests -->
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <h4 class="fw-bold mb-4 text-white"><i class="fa-solid fa-envelope me-2 text-primary"></i> Received Requests</h4>
+
+          <div class="d-flex flex-column gap-3">
+            @if (receivedProposals.length === 0) {
+              <div class="alert alert-light border border-secondary text-center text-secondary bg-light-subtle rounded-3 py-4">
+                You haven't received any exchange requests yet.
+              </div>
+            }
+
+            @for (prop of receivedProposals; track prop.id) {
+              <div class="p-3 bg-light rounded-4 border border-light-subtle shadow-xs">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <h5 class="fw-bold text-dark fs-6 mb-0"><i class="fa-solid fa-user me-1 text-secondary"></i> {{ prop.senderName }}</h5>
+                  <span class="badge bg-primary-subtle text-primary rounded-pill font-xs px-3">{{ prop.totalTimeCredits }} Credits</span>
+                </div>
+                <p class="text-secondary small mb-2">{{ prop.description }}</p>
+                <p class="small text-muted mb-3">Requested Skill: <b class="text-dark">{{ prop.offeredSkill }}</b></p>
+                <div class="text-end">
+                  <button class="btn btn-primary btn-sm rounded-pill px-3" (click)="acceptRequest(prop.id, prop.totalTimeCredits)">Accept</button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Ongoing Contracts -->
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <h4 class="fw-bold mb-4 text-white"><i class="fa-solid fa-arrows-rotate me-2 text-warning"></i> Ongoing Contracts</h4>
+
+          <div class="d-flex flex-column gap-3">
+            @if (ongoingContracts.length === 0) {
+              <div class="alert alert-light border border-secondary text-center text-secondary bg-light-subtle rounded-3 py-4">
+                There are no active contracts at the moment.
+              </div>
+            }
+
+            @for (contract of ongoingContracts; track contract.id) {
+              <div class="p-3 bg-light rounded-4 border border-light-subtle shadow-xs">
+                <h5 class="fw-bold text-dark fs-6 mb-1">Partner: {{ contract.partnerName }}</h5>
+                <p class="text-secondary small mb-2">Skill: {{ contract.matchedSkillName }}</p>
+                <span class="badge bg-warning-subtle text-warning mb-3">{{ contract.status }}</span>
+                <div class="text-end">
+                  <button class="btn btn-outline-primary btn-sm rounded-pill px-3" (click)="completeContract(contract.id)">Complete Contract</button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

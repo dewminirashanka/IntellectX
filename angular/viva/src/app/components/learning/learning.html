@@ -1,0 +1,264 @@
+<div class="learning-wrapper">
+  <!-- Left Sidebar Menu -->
+  <aside class="sidebar-panel" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header d-flex align-items-center justify-content-between px-3 py-4">
+      <div class="logo-area d-flex align-items-center gap-2">
+        <span class="logo-icon"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></span>
+        <span class="logo-text fw-bold text-white fs-5" *ngIf="!isSidebarCollapsed">Intellect<span class="text-neon-purple" style="color: #9d4edd;">X</span></span>
+      </div>
+      <button class="btn btn-sm text-white-50 border-0 d-md-none" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav flex-grow-1 px-2">
+      <ul class="nav flex-column gap-1 list-unstyled">
+        <li>
+          <button class="nav-link-btn" (click)="setTab('dashboard')">
+            <i class="fa-solid fa-chart-line nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('profile')">
+            <i class="fa-solid fa-user nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">My Profile</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('skills')">
+            <i class="fa-solid fa-lightbulb nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skills Registry</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('proposals')">
+            <i class="fa-solid fa-envelope-open-text nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skill Requests</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('sessions')">
+            <i class="fa-solid fa-handshake nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Exchange Sessions</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/resources" routerLinkActive="active">
+            <i class="fa-solid fa-book-open nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Knowledge Resources</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/messages" routerLinkActive="active">
+            <i class="fa-solid fa-comment nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Messages</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn position-relative" routerLink="/dashboard/notifications" routerLinkActive="active">
+            <i class="fa-solid fa-bell nav-icon"></i>
+            <span class="position-absolute top-50 start-0 translate-middle badge rounded-pill bg-danger border border-light" style="font-size: 0.6rem; margin-left: 28px; margin-top: -8px;" *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Notifications</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard" [queryParams]="{tab: 'buy-coins'}">
+            <i class="fa-solid fa-coins nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Earn/Buy Coins</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('points')">
+            <i class="fa-solid fa-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Points &amp; Badges</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('leaderboard')">
+            <i class="fa-solid fa-ranking-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Leaderboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('settings')">
+            <i class="fa-solid fa-gears nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Settings</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top border-secondary-subtle">
+      <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 rounded-3" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span *ngIf="!isSidebarCollapsed">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Main Content Panel -->
+  <main class="main-content-panel">
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar d-flex align-items-center justify-content-between px-4 py-3 bg-white shadow-xs rounded-4 mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-light rounded-circle p-2 sidebar-toggler" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        <span class="fw-bold text-dark fs-5">Learning Dashboard</span>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="fw-semibold text-dark fs-6 d-none d-sm-inline">{{ currentUser.username }}</span>
+        <img [src]="currentUser.profilePic || 'assets/default-avatar.svg'" (error)="$any($event.target).src = 'assets/default-avatar.svg'" alt="Profile" class="avatar rounded-circle border" style="width:32px; height:32px;" />
+      </div>
+    </header>
+
+    <!-- Header Banner -->
+    <div class="card border-0 rounded-4 shadow-sm bg-gradient-action text-white p-4 mb-4 banner-card">
+      <div class="d-flex align-items-center gap-3">
+        <span class="fs-1">🧠</span>
+        <div>
+          <h2 class="fw-bold mb-1">Your Learning Journey</h2>
+          <p class="mb-0 text-white-50">Track the skills you are learning and view upcoming learning sessions. Find new mentors and acquire new expertise!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics Grid -->
+    <div class="row g-4 mb-4">
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-purple p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Hours Learned</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.hoursLearned }} hrs</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-book"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Total study duration</div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-blue p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Sessions Completed</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.completedSessions }} sessions</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-circle-check"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Barter exchanges finished</div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-orange p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Upcoming Sessions</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ learningSessions.length }} active</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-calendar-days"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Awaiting participation</div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6">
+        <div class="card stat-card border-0 rounded-4 shadow-sm bg-gradient-green p-4 text-white">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <span class="stat-label text-white-50 text-uppercase fw-semibold font-xs">Points Spent</span>
+              <h2 class="stat-val fw-bold mt-1 mb-0">{{ stats.pointsSpent }} pts</h2>
+            </div>
+            <span class="stat-icon bg-white-15 rounded-3 p-2"><i class="fa-solid fa-coins"></i></span>
+          </div>
+          <div class="stat-footer font-xs text-white-50">Barter credits spent for learning</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Details Grid -->
+    <div class="row g-4">
+      <!-- Available Skills in the System -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0"><i class="fa-solid fa-lightbulb"></i> Available Skills to Learn</h4>
+            <button class="btn btn-primary btn-sm rounded-3 px-3" (click)="onBrowseSkills()">
+              Explore Skill Hub
+            </button>
+          </div>
+          
+          <div class="d-flex flex-column gap-3 mt-3 overflow-y-auto" style="max-height: 450px;">
+            @for (skill of allSkills; track skill.id) {
+              <div class="p-3 bg-light rounded-4 border border-light-subtle d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="fw-bold text-white fs-6 mb-1">{{ skill.name }}</h5>
+                  <div class="d-flex gap-2 align-items-center">
+                    <span class="badge bg-primary-subtle text-primary rounded-pill font-xs">{{ skill.category }}</span>
+                    <span class="text-secondary small font-xs">Level: {{ skill.skillLevel || 'Beginner' }}</span>
+                  </div>
+                  <span class="text-secondary small font-xs d-block mt-1">Teacher: <b>{{ skill.user?.username || 'System Admin' }}</b></span>
+                </div>
+                <button class="btn btn-outline-primary btn-sm rounded-pill px-3 font-xs" (click)="onBrowseSkills()">
+                  Request
+                </button>
+              </div>
+            } @empty {
+              <div class="text-center py-5 text-muted">
+                <span class="fs-1 d-block mb-3"><i class="fa-solid fa-box-open"></i></span>
+                <p class="mb-0">No registered skills available in the system yet.</p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning Sessions Joined -->
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0"><i class="fa-solid fa-calendar-days"></i> Scheduled Sessions to Learn</h4>
+            <button class="btn btn-outline-primary btn-sm rounded-3 px-3" (click)="onBrowseSkills()">
+              Explore
+            </button>
+          </div>
+
+          <div class="d-flex flex-column gap-3 mt-3 overflow-y-auto" style="max-height: 450px;">
+            @for (session of learningSessions; track session.id) {
+              <div class="p-3 bg-light rounded-4 border border-light-subtle">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <div>
+                    <h5 class="fw-bold text-white fs-6 mb-1">{{ session.title }}</h5>
+                    <span class="text-secondary small">Instructor: <b>{{ session.host?.username }}</b></span>
+                  </div>
+                  <span class="badge" [class.bg-success-subtle]="session.status === 'CONFIRMED'" [class.text-success]="session.status === 'CONFIRMED'" [class.bg-warning-subtle]="session.status === 'PENDING'" [class.text-warning]="session.status === 'PENDING'">
+                    {{ session.status }}
+                  </span>
+                </div>
+                <p class="text-secondary small mb-2">{{ session.description || 'No description provided.' }}</p>
+                <div class="d-flex justify-content-between align-items-center font-xs text-muted">
+                  <span><i class="fa-solid fa-calendar-days"></i> {{ session.scheduledAt | date:'medium' }}</span>
+                  <span><i class="fa-solid fa-clock"></i> {{ session.durationMinutes }} mins</span>
+                </div>
+              </div>
+            } @empty {
+              <div class="text-center py-5 text-muted">
+                <span class="fs-1 d-block mb-3"><i class="fa-solid fa-graduation-cap"></i></span>
+                <p class="mb-0">You have not scheduled any sessions to learn yet.</p>
+                <button class="btn btn-outline-primary btn-sm mt-3 rounded-pill px-4" (click)="onBrowseSkills()">
+                  Browse Available Classes
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

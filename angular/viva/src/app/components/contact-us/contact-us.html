@@ -1,0 +1,206 @@
+<div class="contact-wrapper">
+  <!-- Left Sidebar Menu -->
+  <aside class="sidebar-panel" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header d-flex align-items-center justify-content-between px-3 py-4">
+      <div class="logo-area d-flex align-items-center gap-2">
+        <span class="logo-icon"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></span>
+        <span class="logo-text fw-bold text-white fs-5" *ngIf="!isSidebarCollapsed">Intellect<span class="text-neon-purple" style="color: #9d4edd;">X</span></span>
+      </div>
+      <button class="btn btn-sm text-white-50 border-0 d-md-none" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav flex-grow-1 px-2">
+      <ul class="nav flex-column gap-1 list-unstyled">
+        <li>
+          <button class="nav-link-btn" (click)="setTab('dashboard')">
+            <i class="fa-solid fa-chart-line nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('profile')">
+            <i class="fa-solid fa-user nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">My Profile</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('skills')">
+            <i class="fa-solid fa-lightbulb nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skills Registry</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('proposals')">
+            <i class="fa-solid fa-envelope-open-text nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skill Requests</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('sessions')">
+            <i class="fa-solid fa-handshake nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Exchange Sessions</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/resources" routerLinkActive="active">
+            <i class="fa-solid fa-book-open nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Knowledge Resources</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/messages" routerLinkActive="active">
+            <i class="fa-solid fa-comment nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Messages</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn position-relative" routerLink="/dashboard/notifications" routerLinkActive="active">
+            <i class="fa-solid fa-bell nav-icon"></i>
+            <span class="position-absolute top-50 start-0 translate-middle badge rounded-pill bg-danger border border-light" style="font-size: 0.6rem; margin-left: 28px; margin-top: -8px;" *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Notifications</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard" [queryParams]="{tab: 'buy-coins'}">
+            <i class="fa-solid fa-coins nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Earn/Buy Coins</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('points')">
+            <i class="fa-solid fa-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Points &amp; Badges</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('leaderboard')">
+            <i class="fa-solid fa-ranking-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Leaderboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('settings')">
+            <i class="fa-solid fa-gears nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Settings</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top border-secondary-subtle">
+      <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 rounded-3" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span *ngIf="!isSidebarCollapsed">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Main Content Panel -->
+  <main class="main-content-panel">
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar d-flex align-items-center justify-content-between px-4 py-3 bg-white shadow-xs rounded-4 mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-light rounded-circle p-2 sidebar-toggler" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        <span class="fw-bold text-dark fs-5">Contact Support</span>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="fw-semibold text-dark fs-6 d-none d-sm-inline">{{ currentUser.username }}</span>
+        <img [src]="currentUser.profilePic || 'assets/default-avatar.svg'" (error)="$any($event.target).src = 'assets/default-avatar.svg'" alt="Profile" class="avatar rounded-circle border" style="width:32px; height:32px;" />
+      </div>
+    </header>
+
+    <!-- Header Banner -->
+    <div class="card border-0 rounded-4 shadow-sm bg-gradient-action text-white p-4 mb-4 banner-card">
+      <div class="d-flex align-items-center gap-3">
+        <span class="fs-1"><i class="fa-solid fa-paper-plane text-warning"></i></span>
+        <div>
+          <h2 class="fw-bold mb-1">Get in Touch</h2>
+          <p class="mb-0 text-white-50">Have questions, feedback, or need help with a skill exchange? Send us a message, and our support team will help you.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Details Grid -->
+    <div class="row g-4">
+      <!-- Contact Form -->
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h4 class="fw-bold mb-4"><i class="fa-solid fa-envelope-open-text"></i> Send Us a Message</h4>
+          
+          <form (submit)="onSubmit()" #supportForm="ngForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="name" class="form-label text-secondary small">Your Name</label>
+                <input type="text" class="form-control bg-light border-secondary text-white rounded-3 p-2.5" id="name" name="name" [(ngModel)]="contactForm.name" readonly />
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label text-secondary small">Your Email</label>
+                <input type="email" class="form-control bg-light border-secondary text-white rounded-3 p-2.5" id="email" name="email" [(ngModel)]="contactForm.email" readonly />
+              </div>
+              <div class="col-12">
+                <label for="subject" class="form-label text-secondary small">Subject</label>
+                <input type="text" class="form-control bg-light border-secondary text-white rounded-3 p-2.5" id="subject" name="subject" [(ngModel)]="contactForm.subject" placeholder="What can we help you with?" required />
+              </div>
+              <div class="col-12">
+                <label for="message" class="form-label text-secondary small">Message Details</label>
+                <textarea class="form-control bg-light border-secondary text-white rounded-3 p-2.5" id="message" name="message" rows="5" [(ngModel)]="contactForm.message" placeholder="Provide details about your query..." required></textarea>
+              </div>
+              <div class="col-12 mt-4 text-end">
+                <button type="submit" class="btn btn-primary px-5 py-2.5 rounded-pill fw-bold">
+                  Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Support Details Card -->
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-gradient-action text-white">
+          <h4 class="fw-bold mb-4 text-white"><i class="fa-solid fa-headset text-warning me-2"></i> Contact Information</h4>
+          
+          <div class="d-flex flex-column gap-4">
+            <div class="d-flex align-items-start gap-3">
+              <span class="fs-4 bg-white-15 p-2.5 rounded-3"><i class="fa-solid fa-location-dot"></i></span>
+              <div>
+                <h6 class="fw-bold mb-1 text-white">Office Headquarters</h6>
+                <p class="text-white-50 small mb-0">1600 Amphitheatre Parkway, Mountain View, CA 94043, United States</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3">
+              <span class="fs-4 bg-white-15 p-2.5 rounded-3"><i class="fa-solid fa-envelope"></i></span>
+              <div>
+                <h6 class="fw-bold mb-1 text-white">Email Address</h6>
+                <p class="text-white-50 small mb-0">support&#64;intellectx.com</p>
+                <p class="text-white-50 small mb-0">info&#64;intellectx.com</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-start gap-3">
+              <span class="fs-4 bg-white-15 p-2.5 rounded-3"><i class="fa-solid fa-phone"></i></span>
+              <div>
+                <h6 class="fw-bold mb-1 text-white">Phone Support</h6>
+                <p class="text-white-50 small mb-0">+1 (555) 019-2834</p>
+                <p class="text-white-50 small mb-0">Mon - Fri, 9:00 AM - 5:00 PM PST</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 border-top border-white-20 pt-4">
+            <h6 class="fw-bold text-white mb-2"><i class="fa-solid fa-bolt"></i> Quick Support Info</h6>
+            <p class="text-white-50 small mb-0">For disputes relating to escrow barter coins, please check the session logs and provide transaction details or session OTP verification evidence in your ticket.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

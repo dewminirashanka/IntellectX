@@ -1,0 +1,264 @@
+<div class="notifications-wrapper" (click)="closeDropdowns()">
+  <!-- Left Sidebar Menu -->
+  <aside class="sidebar-panel" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header d-flex align-items-center justify-content-between px-3 py-4">
+      <div class="logo-area d-flex align-items-center gap-2">
+        <span class="logo-icon"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></span>
+        <span class="logo-text fw-bold text-white fs-5" *ngIf="!isSidebarCollapsed">Intellect<span class="text-neon-purple" style="color: #9d4edd;">X</span></span>
+      </div>
+      <button class="btn btn-sm text-white-50 border-0 d-md-none" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav flex-grow-1 px-2">
+      <ul class="nav flex-column gap-1 list-unstyled">
+        <li>
+          <button class="nav-link-btn" (click)="setTab('dashboard')">
+            <i class="fa-solid fa-chart-line nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('profile')">
+            <i class="fa-solid fa-user nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">My Profile</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('skills')">
+            <i class="fa-solid fa-lightbulb nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skills Registry</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('proposals')">
+            <i class="fa-solid fa-envelope-open-text nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skill Requests</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('sessions')">
+            <i class="fa-solid fa-handshake nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Exchange Sessions</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/resources" routerLinkActive="active">
+            <i class="fa-solid fa-book-open nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Knowledge Resources</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/messages" routerLinkActive="active">
+            <i class="fa-solid fa-comment nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Messages</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn position-relative active" routerLink="/dashboard/notifications" routerLinkActive="active">
+            <i class="fa-solid fa-bell nav-icon"></i>
+            <span class="position-absolute top-50 start-0 translate-middle badge rounded-pill bg-danger border border-light" style="font-size: 0.6rem; margin-left: 28px; margin-top: -8px;" *ngIf="unreadCount > 0">
+              {{ unreadCount }}
+            </span>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Notifications</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard" [queryParams]="{tab: 'buy-coins'}">
+            <i class="fa-solid fa-coins nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Earn/Buy Coins</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('points')">
+            <i class="fa-solid fa-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Points & Badges</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('leaderboard')">
+            <i class="fa-solid fa-ranking-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Leaderboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('settings')">
+            <i class="fa-solid fa-gears nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Settings</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top border-secondary-subtle">
+      <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 rounded-3" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span *ngIf="!isSidebarCollapsed">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Main Content Panel -->
+  <main class="main-content-panel">
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar d-flex align-items-center justify-content-between px-4 py-3 bg-white shadow-xs rounded-4 mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <!-- Sidebar toggler for desktop/mobile -->
+        <button class="btn btn-light rounded-circle p-2 sidebar-toggler" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        
+        <!-- Search bar -->
+        <div class="input-group top-search-bar d-none d-md-flex" style="width: 300px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 2px 12px;">
+          <span class="input-group-text border-0 bg-transparent text-secondary"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input
+            type="text"
+            class="form-control border-0 bg-transparent ps-0"
+            style="color: white; box-shadow: none;"
+            placeholder="Search skills, sessions, articles..."
+            [(ngModel)]="searchQuery"
+          />
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <!-- Notifications Menu -->
+        <div class="position-relative notification-dropdown">
+          <button class="btn btn-light rounded-circle p-2 position-relative" (click)="toggleNotifications($event)">
+            <i class="fa-solid fa-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" *ngIf="unreadCount > 0">
+              {{ unreadCount }}
+            </span>
+          </button>
+
+          <!-- Notifications Dropdown List -->
+          <div class="dropdown-menu-custom shadow p-3 rounded-4" [class.show]="isNotificationsOpen" (click)="$event.stopPropagation()">
+            <h6 class="fw-bold mb-3 border-bottom pb-2">Notifications</h6>
+            <div class="d-flex flex-column gap-2 max-h-300 overflow-y-auto">
+              @for (n of filteredNotifications; track n.id) {
+                <div class="notification-item p-2 rounded-3" [class.bg-light]="!n.isRead">
+                  <p class="small mb-1 text-dark" [class.fw-bold]="!n.isRead">{{ n.message }}</p>
+                  <span class="text-muted small-time">{{ n.createdAt | date:'shortTime' }}</span>
+                </div>
+              }
+              <div *ngIf="filteredNotifications.length === 0" class="text-muted small text-center py-2">
+                No notifications found
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User profile details & dropdown -->
+        <div class="position-relative user-dropdown">
+          <button class="btn btn-light d-flex align-items-center gap-2 rounded-pill px-3 py-1.5" (click)="toggleProfileDropdown($event)">
+            <img [src]="currentUser.profilePic || 'assets/default-avatar.svg'" (error)="$any($event.target).src = 'assets/default-avatar.svg'" alt="Profile" class="avatar rounded-circle border" style="width: 48px; height: 48px; object-fit: cover;" />
+            <span class="fw-semibold text-dark fs-6 d-none d-sm-inline">{{ currentUser.username }}</span>
+            <i class="fa-solid fa-chevron-down text-secondary font-xs"></i>
+          </button>
+
+          <!-- User dropdown list -->
+          <ul class="dropdown-menu-custom shadow rounded-4 p-2" [class.show]="isProfileDropdownOpen">
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setTab('profile')">
+                <i class="fa-solid fa-user"></i> My Profile
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setTab('settings')">
+                <i class="fa-solid fa-gear"></i> Settings
+              </button>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button class="dropdown-item text-danger py-2 px-3 rounded-3" (click)="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Header Banner -->
+    <div class="card border-0 rounded-4 shadow-sm bg-gradient-action text-white p-4 mb-4 banner-card">
+      <div class="d-flex align-items-center gap-3">
+        <span class="fs-1">
+          <i *ngIf="isAdminUser" class="fa-solid fa-shield-halved text-primary"></i>
+          <i *ngIf="!isAdminUser" class="fa-solid fa-bell text-warning"></i>
+        </span>
+        <div>
+          <h2 class="fw-bold mb-1">{{ isAdminUser ? 'Admin Alerts' : 'My Notifications' }}</h2>
+          <p class="mb-0 text-white-50">
+            {{ isAdminUser ? 'System alerts, pending skill reviews, and admin level notifications.' : 'Your personal exchange proposals, session updates, and coin rewards.' }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications List Card (Visible to both Student and Admin) -->
+    <div class="card border-0 rounded-4 shadow-sm">
+      <!-- Card Header -->
+      <div class="card-header border-bottom py-3 px-4 d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+          <h4 class="fw-bold mb-0 text-white">{{ isAdminUser ? 'Admin Alerts' : 'My Notifications' }}</h4>
+          <span class="badge bg-primary-subtle text-primary rounded-pill px-2.5 py-1" *ngIf="unreadCount > 0">
+            {{ unreadCount }} New
+          </span>
+        </div>
+        <button 
+          class="btn btn-outline-primary btn-sm rounded-pill px-4 fw-semibold shadow-xs" 
+          [disabled]="unreadCount === 0" 
+          (click)="markAllAsRead()"
+        >
+          Mark All as Read
+        </button>
+      </div>
+
+      <!-- Notifications List Body -->
+      <div class="card-body p-0">
+        @for (notification of filteredNotifications; track notification.id) {
+          <div 
+            class="notification-row d-flex align-items-start gap-3 p-4 border-bottom cursor-pointer transition-all bg-light-subtle"
+            [class.unread-row]="!notification.isRead"
+            (click)="markAsRead(notification)"
+          >
+            <!-- Left Icon Column -->
+            <div class="notification-icon-box rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);" [class]="getNotificationBadgeClass(notification.type)">
+              <i [class]="getNotificationIcon(notification.type) + ' text-primary fs-5'"></i>
+            </div>
+
+            <!-- Message Details Column -->
+            <div class="flex-grow-1">
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <h6 class="fw-bold text-white mb-0 notification-title" [class.fw-extrabold]="!notification.isRead">
+                  {{ notification.title || 'Notification' }}
+                </h6>
+                <span class="text-secondary font-xs text-nowrap time-stamp ms-2">
+                  {{ notification.createdAt | date:'medium' }}
+                </span>
+              </div>
+              <p class="mb-0 text-muted notification-msg fs-6" [class.text-white]="!notification.isRead">
+                {{ notification.message }}
+              </p>
+            </div>
+
+            <!-- Unread Dot Column -->
+            <div class="align-self-center ps-2" *ngIf="!notification.isRead">
+              <span class="unread-dot rounded-circle bg-primary d-block" style="width: 8px; height: 8px;"></span>
+            </div>
+          </div>
+        }
+
+        <!-- Empty State -->
+        <div *ngIf="filteredNotifications.length === 0" class="text-center py-5 my-5 text-muted empty-notifications-state">
+          <div class="bell-icon-container mb-3 text-secondary">
+            <i class="fa-solid fa-bell"></i>
+          </div>
+          <h5 class="fw-bold text-white">No notifications found</h5>
+          <p class="text-secondary mb-0 px-3">No notifications or swap alerts match your role/filters at the moment.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

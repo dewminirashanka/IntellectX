@@ -1,0 +1,158 @@
+<div class="landing-container">
+  <!-- Video Background -->
+  <div class="video-bg-container">
+    <video autoplay loop muted playsinline class="video-bg">
+      <source src="/mistaya_sib_pindown.io_1781949067.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+
+  <!-- 1. Header / Navigation Bar -->
+  <header class="landing-header py-3">
+    <nav class="container d-flex justify-content-between align-items-center">
+      <a routerLink="/" class="navbar-brand-custom d-flex align-items-center gap-2">
+        <span class="logo-emoji"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></span>
+        <span class="logo-text">Intellect<span class="text-neon-purple">X</span></span>
+      </a>
+      <div class="nav-buttons d-flex align-items-center gap-3">
+        <a routerLink="/login" class="btn-login-custom" id="nav-login-btn">Login</a>
+        <a routerLink="/register" class="btn-register-custom" id="nav-register-btn">Register / Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section class="hero-section py-5 d-flex align-items-center" id="hero-sec">
+    <div class="container">
+      <div class="row justify-content-center text-center">
+        <div class="col-lg-8 hero-text-content">
+          <div class="badge-custom mb-3"><i class="fa-solid fa-graduation-cap"></i> Exclusive Peer Learning Platform</div>
+          <h1 class="hero-title mb-3" id="hero-heading">
+            IntellectX: Where <span class="gradient-text">Knowledge</span> is the Currency
+          </h1>
+          <h3 class="hero-subtitle mb-4">Learn. Teach. Earn. Repeat.</h3>
+          <p class="hero-description mx-auto mb-5">
+            A peer-to-peer skill exchange platform designed for university students to trade knowledge using virtual coins instead of money.
+          </p>
+          <a routerLink="/register" class="btn-cta-custom" id="hero-cta-btn">
+            Get Started Now <i class="fa-solid fa-arrow-right ms-2 animate-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. How It Works Section -->
+  <section class="how-it-works-section py-5" id="how-it-works-sec">
+    <div class="container py-4">
+      <div class="section-header text-center mb-5">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Start exchanging knowledge in 3 simple steps</p>
+      </div>
+      <div class="row g-4">
+        <!-- Step 1 -->
+        <div class="col-md-4">
+          <div class="step-card" id="step-1">
+            <div class="step-icon-wrapper">
+              <span class="step-badge">1</span>
+              <i class="fa-solid fa-handshake step-icon"></i>
+            </div>
+            <h4 class="step-title">🤝 Share Your Skill</h4>
+            <p class="step-description">
+              Share something you know (programming, design, maths) on the site and teach someone else.
+            </p>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="col-md-4">
+          <div class="step-card" id="step-2">
+            <div class="step-icon-wrapper">
+              <span class="step-badge">2</span>
+              <i class="fa-solid fa-coins step-icon"></i>
+            </div>
+            <h4 class="step-title"><i class="fa-solid fa-coins"></i> Earn Virtual Coins</h4>
+            <p class="step-description">
+              Successfully complete the session, verify with OTP, and receive coins to your wallet.
+            </p>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="col-md-4">
+          <div class="step-card" id="step-3">
+            <div class="step-icon-wrapper">
+              <span class="step-badge">3</span>
+              <i class="fa-solid fa-graduation-cap step-icon"></i>
+            </div>
+            <h4 class="step-title"><i class="fa-solid fa-graduation-cap"></i> Learn Something New</h4>
+            <p class="step-description">
+              Spend those earned coins to learn any skill you want from someone else.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Key Features Section -->
+  <section class="features-section py-5" id="features-sec">
+    <div class="container py-4">
+      <div class="section-header text-center mb-5">
+        <h2 class="section-title">Key Features</h2>
+        <p class="section-subtitle">Packed with tools designed for active learning communities</p>
+      </div>
+      <div class="row g-4">
+        <!-- Feature 1 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card" id="feature-1">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h5 class="feature-card-title"><i class="fa-solid fa-lock"></i> Secure OTP Verification</h5>
+            <p class="feature-card-desc">OTP technology to reliably end every session.</p>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card" id="feature-2">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-comments"></i>
+            </div>
+            <h5 class="feature-card-title"><i class="fa-solid fa-comment"></i> Built-in Chat System</h5>
+            <p class="feature-card-desc">A messaging system for easy communication between teacher and learner.</p>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card" id="feature-3">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h5 class="feature-card-title"><i class="fa-solid fa-trophy"></i> Leaderboard & Badges</h5>
+            <p class="feature-card-desc">Gamification logic to rank up among peers and win badges.</p>
+          </div>
+        </div>
+        <!-- Feature 4 -->
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card" id="feature-4">
+            <div class="feature-icon-box">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h5 class="feature-card-title">💼 Resource Sharing</h5>
+            <p class="feature-card-desc">Ability to easily share PDFs and notes related to the session.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Footer -->
+  <footer class="landing-footer py-5 border-top border-secondary-subtle" id="landing-footer">
+    <div class="container text-center">
+      <div class="footer-logo mb-3">
+        <span class="logo-emoji"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></span> IntellectX
+      </div>
+      <p class="footer-text mb-2">© 2026 IntellectX. All Rights Reserved.</p>
+      <p class="footer-note">Developed as a University Software Engineering Project.</p>
+    </div>
+  </footer>
+</div>

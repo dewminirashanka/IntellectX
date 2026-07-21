@@ -1,0 +1,75 @@
+<!-- Premium Global Navigation Bar (Shown only when logged in and not admin) -->
+@if (isLoggedIn() && getCurrentUsername() !== 'admin') {
+  <nav class="navbar navbar-expand-lg navbar-dark dashboard-navbar mb-0 py-3">
+    <div class="container">
+      <a class="navbar-brand-custom d-flex align-items-center gap-2" routerLink="/dashboard">
+        <span class="logo-emoji"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></span>
+        <span class="logo-text">Intellect<span class="text-neon-purple">X</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/teaching" routerLinkActive="active">Teaching</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/learning" routerLinkActive="active">Learning</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/contact-us" routerLinkActive="active">Contact Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link px-3" routerLink="/help" routerLinkActive="active">Help</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <span class="welcome-user"><i class="fa-solid fa-user"></i> Welcome, <b>{{ getCurrentUsername() }}</b></span>
+          <button class="btn-signout-custom" (click)="logout()">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+}
+
+<!-- Content Router Outlet -->
+<router-outlet></router-outlet>
+
+<!-- Custom Premium Toast Notifications Container -->
+@if (isLoggedIn() && activeToasts.length > 0) {
+  <div class="toast-container-custom position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+    @for (toast of activeToasts; track toast.id) {
+      <div 
+        class="toast-card-custom d-flex align-items-start gap-3 p-3 rounded-4 shadow-lg border border-light-subtle" 
+        [class.slide-in]="!toast.isFadingOut" 
+        [class.slide-out]="toast.isFadingOut"
+        [class]="getToastClass(toast.type)"
+      >
+        <div class="toast-icon-box rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.08);">
+          <i [class]="getToastIcon(toast.type) + ' fs-5 text-white'"></i>
+        </div>
+        <div class="flex-grow-1">
+          <h6 class="fw-bold mb-1 text-white">{{ toast.title }}</h6>
+          <p class="mb-2 text-white-50 small">{{ toast.message }}</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-xs btn-light rounded-pill px-3 py-1 fw-bold fs-8" (click)="viewNotifications(toast.id)">
+              View
+            </button>
+            <button class="btn btn-xs btn-outline-light rounded-pill px-2.5 py-1 fw-medium fs-8" (click)="dismissToast(toast.id)">
+              Dismiss
+            </button>
+          </div>
+        </div>
+        <button class="btn-close btn-close-white ms-auto border-0 bg-transparent text-white p-0" (click)="dismissToast(toast.id)" style="box-shadow: none;">
+          <i class="fas fa-times fs-6"></i>
+        </button>
+      </div>
+    }
+  </div>
+}

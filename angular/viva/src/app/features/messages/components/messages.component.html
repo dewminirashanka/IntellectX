@@ -1,0 +1,394 @@
+<div class="messages-wrapper" (click)="closeDropdowns()">
+  <!-- Left Sidebar Menu -->
+  <aside class="sidebar-panel" [class.collapsed]="isSidebarCollapsed">
+    <div class="sidebar-header d-flex align-items-center justify-content-between px-3 py-4">
+      <div class="logo-area d-flex align-items-center gap-2">
+        <span class="logo-icon"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></span>
+        <span class="logo-text fw-bold text-white fs-5" *ngIf="!isSidebarCollapsed">Intellect<span class="text-neon-purple" style="color: #9d4edd;">X</span></span>
+      </div>
+      <button class="btn btn-sm text-white-50 border-0 d-md-none" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav flex-grow-1 px-2">
+      <ul class="nav flex-column gap-1 list-unstyled">
+        <li>
+          <button class="nav-link-btn" (click)="setTab('dashboard')">
+            <i class="fa-solid fa-chart-line nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Dashboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('profile')">
+            <i class="fa-solid fa-user nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">My Profile</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('skills')">
+            <i class="fa-solid fa-lightbulb nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skills Registry</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('proposals')">
+            <i class="fa-solid fa-envelope-open-text nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Skill Requests</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('sessions')">
+            <i class="fa-solid fa-handshake nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Exchange Sessions</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard/resources" routerLinkActive="active">
+            <i class="fa-solid fa-book-open nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Knowledge Resources</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn active" routerLink="/dashboard/messages" routerLinkActive="active">
+            <i class="fa-solid fa-comment nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Messages</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn position-relative" routerLink="/dashboard/notifications" routerLinkActive="active">
+            <i class="fa-solid fa-bell nav-icon"></i>
+            <span class="position-absolute top-50 start-0 translate-middle badge rounded-pill bg-danger border border-light" style="font-size: 0.6rem; margin-left: 28px; margin-top: -8px;" *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Notifications</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" routerLink="/dashboard" [queryParams]="{tab: 'buy-coins'}">
+            <i class="fa-solid fa-coins nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Earn/Buy Coins</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('points')">
+            <i class="fa-solid fa-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Points & Badges</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('leaderboard')">
+            <i class="fa-solid fa-ranking-star nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Leaderboard</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link-btn" (click)="setTab('settings')">
+            <i class="fa-solid fa-gears nav-icon"></i>
+            <span class="nav-text" *ngIf="!isSidebarCollapsed">Settings</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top border-secondary-subtle">
+      <button class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 rounded-3" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span *ngIf="!isSidebarCollapsed">Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Right Main Content Panel -->
+  <main class="main-content-panel d-flex flex-column" style="height: 100vh; max-height: 100vh;">
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar d-flex align-items-center justify-content-between px-4 py-3 bg-white shadow-xs rounded-4 mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <!-- Sidebar toggler for desktop/mobile -->
+        <button class="btn btn-light rounded-circle p-2 sidebar-toggler" (click)="isSidebarCollapsed = !isSidebarCollapsed">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        
+        <!-- Search bar -->
+        <div class="input-group top-search-bar d-none d-md-flex" style="width: 300px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 2px 12px;">
+          <span class="input-group-text border-0 bg-transparent text-secondary"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input
+            type="text"
+            class="form-control border-0 bg-transparent ps-0"
+            style="color: white; box-shadow: none;"
+            placeholder="Search conversations..."
+            [(ngModel)]="searchInboxQuery"
+            (keyup)="applyInboxFilter()"
+          />
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <!-- Notifications Menu -->
+        <div class="position-relative notification-dropdown">
+          <button class="btn btn-light rounded-circle p-2 position-relative" (click)="toggleNotifications($event)">
+            <i class="fa-solid fa-bell"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" *ngIf="unreadNotificationsCount > 0">
+              {{ unreadNotificationsCount }}
+            </span>
+          </button>
+
+          <!-- Notifications Dropdown List -->
+          <div class="dropdown-menu-custom shadow p-3 rounded-4" [class.show]="isNotificationsOpen" (click)="$event.stopPropagation()">
+            <h6 class="fw-bold mb-3 border-bottom pb-2">Notifications</h6>
+            <div class="d-flex flex-column gap-2 max-h-300 overflow-y-auto">
+              @for (n of notifications; track n.id) {
+                <div class="notification-item p-2 rounded-3" [class.bg-light]="n.isNew">
+                  <p class="small mb-1 text-dark" [class.fw-bold]="n.isNew">{{ n.text }}</p>
+                  <span class="text-muted small-time">{{ n.time }}</span>
+                </div>
+              } @empty {
+                <div class="text-muted small text-center py-2">No notifications</div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- User profile details & dropdown -->
+        <div class="position-relative user-dropdown">
+          <button class="btn btn-light d-flex align-items-center gap-2 rounded-pill px-3 py-1.5" (click)="toggleProfileDropdown($event)">
+            <img [src]="currentUser.profilePic || 'assets/default-avatar.svg'" (error)="$any($event.target).src = 'assets/default-avatar.svg'" alt="Profile" class="avatar rounded-circle border" style="width: 48px; height: 48px; object-fit: cover;" />
+            <span class="fw-semibold text-dark fs-6 d-none d-sm-inline">{{ currentUser.username }}</span>
+            <i class="fa-solid fa-chevron-down text-secondary font-xs"></i>
+          </button>
+
+          <!-- User dropdown list -->
+          <ul class="dropdown-menu-custom shadow rounded-4 p-2" [class.show]="isProfileDropdownOpen">
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setTab('profile')">
+                <i class="fa-solid fa-user"></i> My Profile
+              </button>
+            </li>
+            <li>
+              <button class="dropdown-item py-2 px-3 rounded-3" (click)="setTab('settings')">
+                <i class="fa-solid fa-gear"></i> Settings
+              </button>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <button class="dropdown-item text-danger py-2 px-3 rounded-3" (click)="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+    <div class="container-fluid messages-page-container flex-grow-1 overflow-hidden" style="max-height: calc(100vh - 140px);">
+      <div class="row chat-layout-card border-0 rounded-4 overflow-hidden shadow h-100">
+        
+        <!-- LEFT COLUMN: Inbox list (30%) -->
+        <div class="col-md-4 inbox-sidebar border-end p-0 d-flex flex-column">
+          
+          <!-- Inbox Header -->
+          <div class="inbox-header p-3 border-bottom d-flex align-items-center justify-content-between">
+            <h5 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-comment"></i> Chats & Inbox</h5>
+            <button class="btn btn-primary btn-sm rounded-pill px-3 fw-bold d-flex align-items-center gap-1 shadow-xs" (click)="openNewChat()">
+              <span class="fs-6">+</span> New
+            </button>
+          </div>
+
+          <!-- Inbox Search -->
+          <div class="p-3 border-bottom bg-light-subtle">
+            <div class="input-group search-box">
+              <span class="input-group-text bg-white border-end-0 border-2"><i class="fa-solid fa-magnifying-glass"></i></span>
+              <input
+                type="text"
+                class="form-control border-start-0 border-2"
+                placeholder="Search conversations..."
+                [(ngModel)]="searchInboxQuery"
+                (keyup)="applyInboxFilter()"
+              />
+            </div>
+          </div>
+
+          <!-- Conversations List -->
+          <div class="conversations-list flex-grow-1 overflow-y-auto">
+            @for (item of filteredInbox; track item.userId) {
+              <div 
+                class="conversation-item d-flex align-items-center gap-3 p-3 border-bottom cursor-pointer transition-all"
+                [class.active]="activeChatPartner?.id === item.userId"
+                [class.unread]="!item.isRead"
+                (click)="selectConversation(item.userId, item.username, item.email)"
+              >
+                <!-- Avatar / Placeholder -->
+                <div class="avatar-container position-relative">
+                  @if (item.profileImageUrl) {
+                    <img [src]="item.profileImageUrl" alt="Avatar" class="avatar rounded-circle border" />
+                  } @else {
+                    <div class="avatar-placeholder rounded-circle d-flex align-items-center justify-content-center fw-bold text-white bg-gradient-avatar">
+                      {{ item.username.charAt(0).toUpperCase() }}
+                    </div>
+                  }
+                  @if (!item.isRead) {
+                    <span class="unread-dot position-absolute top-0 start-100 translate-middle p-1.5 bg-primary border border-white rounded-circle"></span>
+                  }
+                </div>
+
+                <!-- Content preview -->
+                <div class="flex-grow-1 overflow-hidden">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-bold text-dark text-truncate small-name">{{ item.username }}</span>
+                    <span class="text-muted font-xs text-nowrap">{{ item.lastMessageTime | date:'shortTime' }}</span>
+                  </div>
+                  <p class="text-muted mb-0 font-xs text-truncate text-preview">
+                    {{ item.lastMessageText }}
+                  </p>
+                </div>
+              </div>
+            } @empty {
+              <div class="text-center py-5 text-muted">
+                <span class="fs-1 d-block mb-2">📥</span>
+                <p class="mb-0 small">No conversations yet.</p>
+                <button class="btn btn-link btn-sm fw-bold mt-2" (click)="openNewChat()">Start a chat now</button>
+              </div>
+            }
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Active Chat Window (70%) -->
+        <div class="col-md-8 chat-window p-0 d-flex flex-column bg-light-subtle">
+          @if (activeChatPartner) {
+            
+            <!-- Chat Header -->
+            <div class="chat-header p-3 border-bottom d-flex align-items-center justify-content-between shadow-xs">
+              <div class="d-flex align-items-center gap-3">
+                @if (activeChatPartner.profileImageUrl) {
+                  <img [src]="activeChatPartner.profileImageUrl" alt="Avatar" class="avatar rounded-circle border" />
+                } @else {
+                  <div class="avatar-placeholder rounded-circle d-flex align-items-center justify-content-center fw-bold text-white bg-gradient-avatar">
+                    {{ activeChatPartner.username.charAt(0).toUpperCase() }}
+                  </div>
+                }
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark">{{ activeChatPartner.username }}</h6>
+                  <span class="text-muted font-xs">{{ activeChatPartner.email }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Messages Container -->
+            <div class="chat-messages-container flex-grow-1 p-4 overflow-y-auto" #chatScrollContainer>
+              @for (msg of chatHistory; track msg.id) {
+                <div class="message-wrapper d-flex flex-column mb-3" [class.sent]="msg.senderId === currentUserId" [class.received]="msg.senderId !== currentUserId">
+                  <div class="message-bubble rounded-4 px-3 py-2 text-wrap shadow-xs">
+                    {{ msg.messageText }}
+                  </div>
+                  <span class="time-stamp text-muted mt-1 font-xs">
+                    {{ msg.sentAt | date:'shortTime' }}
+                  </span>
+                </div>
+              } @empty {
+                <div class="text-center py-5 my-5 text-muted">
+                  <span class="fs-1 d-block mb-2">👋</span>
+                  <p class="fw-medium mb-1">Say Hello to {{ activeChatPartner.username }}!</p>
+                  <p class="small text-muted-50">Type a message below to start your conversation.</p>
+                </div>
+              }
+            </div>
+
+            <!-- Chat Input Bar -->
+            <div class="chat-input-bar p-3 border-top">
+              <form (ngSubmit)="sendMessage()" class="d-flex gap-2">
+                <input
+                  type="text"
+                  class="form-control form-control-lg border-2 rounded-pill px-4"
+                  placeholder="Type your message here regarding skills or sessions..."
+                  name="messageText"
+                  [(ngModel)]="newMessageText"
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn btn-primary rounded-circle send-btn d-flex align-items-center justify-content-center shadow-xs" [disabled]="!newMessageText.trim()">
+                  ✈️
+                </button>
+              </form>
+            </div>
+
+          } @else {
+            
+            <!-- Empty State -->
+            <div class="empty-chat-state flex-grow-1 d-flex flex-column align-items-center justify-content-center p-5 text-center">
+              <div class="chat-logo-icon rounded-circle shadow-sm p-4 mb-3 fs-1 text-primary"><i class="fa-solid fa-comment"></i></div>
+              <h4 class="fw-bold text-dark">Welcome to Skill Chat!</h4>
+              <p class="text-secondary mb-0 max-w-400">Select a contact from your inbox or click the "New" button to start a private conversation with another skill exchange member.</p>
+            </div>
+
+          }
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ==============================================
+     MODAL: Start New Chat Dialog
+     ============================================== -->
+@if (showNewChatModal) {
+  <div class="modal fade show" tabindex="-1" style="display: block; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(8px);" aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-dialog-centered modal-sm-custom">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        
+        <!-- Header -->
+        <div class="modal-header border-0 py-3 px-4" style="background: rgba(22,18,43,0.98);">
+          <h5 class="modal-title fw-bold">Select Chat Partner</h5>
+          <button type="button" class="btn-close btn-close-white border-0 bg-transparent text-white" (click)="closeNewChatModal()">
+            ❌
+          </button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body p-0 d-flex flex-column max-h-400">
+          <!-- User Search -->
+          <div class="p-3 border-bottom" style="background: rgba(22,18,43,0.5);">
+            <input
+              type="text"
+              class="form-control border-2"
+              placeholder="Search users..."
+              [(ngModel)]="searchNewUserQuery"
+              (keyup)="applyUserFilter()"
+            />
+          </div>
+
+          <!-- User list -->
+          <div class="user-selection-list overflow-y-auto flex-grow-1">
+            @for (user of filteredUsers; track user.id) {
+              <div 
+                class="user-row-item d-flex align-items-center gap-3 p-3 border-bottom cursor-pointer transition-all"
+                (click)="selectNewUser(user)"
+              >
+                @if (user.profileImageUrl) {
+                  <img [src]="user.profileImageUrl" alt="Avatar" class="avatar rounded-circle border" />
+                } @else {
+                  <div class="avatar-placeholder rounded-circle d-flex align-items-center justify-content-center fw-bold text-white bg-gradient-avatar">
+                    {{ user.username.charAt(0).toUpperCase() }}
+                  </div>
+                }
+                <div>
+                  <h6 class="fw-bold mb-0 text-dark small-name">{{ user.username }}</h6>
+                  <span class="text-muted font-xs">{{ user.email }}</span>
+                </div>
+              </div>
+            } @empty {
+              <div class="text-center py-5 text-muted">
+                No matching members found.
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Footer -->
+          <div class="modal-footer border-0 py-2 px-3 justify-content-end" style="background: rgba(22,18,43,0.5);">
+          <button class="btn btn-secondary btn-sm px-4 rounded-3" (click)="closeNewChatModal()">Cancel</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+}

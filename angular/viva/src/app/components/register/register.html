@@ -1,0 +1,210 @@
+<div class="auth-wrapper">
+  <!-- Background Video -->
+  <video autoplay loop muted playsinline class="bg-video">
+    <source src="/mistaya_sib_pindown.io_1781949067.mp4" type="video/mp4">
+  </video>
+  <div class="bg-overlay"></div>
+
+  <!-- Centered Auth Container -->
+  <div class="auth-container">
+    
+    <!-- Animated Project Branding -->
+    <div class="brand-header">
+      <div class="brand-logo"><img src="assets/logo.png" alt="Logo" class="logo-image" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 8px;"></div>
+      <h1 class="brand-title">
+        <span style="--i:1">I</span>
+        <span style="--i:2">n</span>
+        <span style="--i:3">t</span>
+        <span style="--i:4">e</span>
+        <span style="--i:5">l</span>
+        <span style="--i:6">l</span>
+        <span style="--i:7">e</span>
+        <span style="--i:8">c</span>
+        <span style="--i:9">t</span>
+        <span class="highlight" style="--i:10">X</span>
+      </h1>
+      <p class="brand-tagline">Join thousands of skill sharers today.</p>
+    </div>
+
+    <!-- Glassmorphic Register Card -->
+    <div class="auth-card">
+      <div class="card-header">
+        <h2 class="card-title">Create Account</h2>
+        <p class="card-subtitle">Get started with your free account &amp; earn <strong>5 starter coins</strong> <i class="fa-solid fa-coins"></i></p>
+      </div>
+
+      <!-- Success Alert -->
+      @if (successMessage) {
+        <div class="alert-success" role="alert">
+          <span class="alert-icon"><i class="fa-solid fa-circle-check"></i></span>
+          <span>{{ successMessage }}</span>
+        </div>
+        <div class="coin-reward-banner">
+          <div class="coin-icon-animated"><i class="fa-solid fa-coins"></i></div>
+          <div class="coin-reward-text">
+            <span class="coin-amount">+5 Coins</span>
+            <span class="coin-label">Welcome Bonus Added!</span>
+          </div>
+        </div>
+      }
+
+      <!-- Error Alert -->
+      @if (errorMessage) {
+        <div class="alert-error" role="alert">
+          <span class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <form (ngSubmit)="onSubmit()" #registerForm="ngForm" autocomplete="off">
+        
+        <!-- Username Field -->
+        <div class="form-group">
+          <label for="username" class="form-label">Username <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+            <input
+              id="username"
+              type="text"
+              class="form-input"
+              placeholder="Choose a unique username"
+              [(ngModel)]="formData.username"
+              name="username"
+              required
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
+            <input
+              id="email"
+              type="email"
+              class="form-input"
+              placeholder="Enter your email address"
+              [(ngModel)]="formData.email"
+              name="email"
+              required
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label for="password" class="form-label">Password <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              class="form-input"
+              placeholder="At least 6 characters"
+              [(ngModel)]="formData.password"
+              name="password"
+              required
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="togglePassword()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              {{ showPassword ? '🙈' : '👁️' }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Confirm Password <span class="required">*</span></label>
+          <div class="input-wrapper" [class.input-error]="passwordMismatch">
+            <span class="input-icon"><i class="fa-solid fa-key"></i></span>
+            <input
+              id="confirmPassword"
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              class="form-input"
+              [class.input-field-error]="passwordMismatch"
+              placeholder="Re-enter your password"
+              [(ngModel)]="confirmPassword"
+              name="confirmPassword"
+              required
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="toggleConfirmPassword()"
+              [attr.aria-label]="showConfirmPassword ? 'Hide password' : 'Show password'"
+            >
+              {{ showConfirmPassword ? '🙈' : '👁️' }}
+            </button>
+          </div>
+          @if (passwordMismatch) {
+            <p class="field-error-msg">Passwords do not match.</p>
+          }
+        </div>
+
+        <!-- Bio Field (Optional) -->
+        <div class="form-group">
+          <label for="bio" class="form-label">Bio <span class="optional">(optional)</span></label>
+          <div class="input-wrapper">
+            <span class="input-icon textarea-icon">📝</span>
+            <textarea
+              id="bio"
+              class="form-input form-textarea"
+              placeholder="Tell others a little about yourself..."
+              [(ngModel)]="formData.bio"
+              name="bio"
+              rows="2"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          id="register-submit-btn"
+          type="submit"
+          class="submit-btn"
+          [class.loading]="isLoading"
+          [disabled]="isLoading || !!successMessage"
+        >
+          @if (isLoading) {
+            <span class="spinner"></span>
+            <span>Creating account...</span>
+          } @else {
+            <span>Create Account</span>
+            <span class="btn-arrow">→</span>
+          }
+        </button>
+
+      </form>
+
+      <!-- Coins Info Section -->
+      <div class="coins-info-section">
+        <div class="coins-info-item">
+          <span class="coins-info-icon"><i class="fa-solid fa-coins"></i></span>
+          <span>Start with <strong>5 free coins</strong> on registration</span>
+        </div>
+        <div class="coins-info-item">
+          <span class="coins-info-icon"><i class="fa-solid fa-book"></i></span>
+          <span>Spend <strong>1 coin</strong> per learning session</span>
+        </div>
+        <div class="coins-info-item">
+          <span class="coins-info-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span>Earn <strong>1 coin</strong> for each session you teach</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <p>Already have an account? <a routerLink="/login" class="link-action">Sign in here</a></p>
+      </div>
+    </div>
+
+  </div>
+</div>
